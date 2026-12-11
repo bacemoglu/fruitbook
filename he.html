@@ -43,6 +43,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = "js";</script>
+<script>/* Device pictures. iPad: its Safari presents itself as a Mac; the touch screen and a screen of at least 744 points tell it apart.
+   Unfolded iPhone Duo: a screen of 600-743 points, which no other iPhone or iPad has, and a window at least 600 wide;
+   checked again on every resize, so folding or unfolding swaps the pictures. ?device=ipad or ?device=duo shows them anywhere. */
+(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>=600&&s()<744&&innerWidth>=600))}d();addEventListener('resize',d);})();</script>
 <script src="demo.js" defer></script>
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
@@ -140,6 +144,13 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 }
 @media (prefers-reduced-motion: reduce) { .pencil svg { transition: none; } }
 
+/* Visitors on an iPad or an unfolded iPhone Duo see the app on their own device */
+.feature .shot-ipad, .feature .shot-duo { display: none; }
+html.ipad .feature .shot-phone { display: none; }
+html.ipad .feature .shot-ipad { display: block; width: 468px; }
+html.duo .feature .shot-phone, html.duo .feature .shot-ipad { display: none; }
+html.duo .feature .shot-duo { display: block; width: 427px; }
+
 .langmenu { position: relative; flex: none; }
 .langmenu summary { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18);
   color: #fff; font-size: 16px; font-weight: 800; line-height: 1.3; list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
@@ -196,15 +207,15 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 <main>
 <section class="feature wrap">
   <div class="copy"><h2>24 פירות, ספר אחד</h2><p>תפוח, תות, דובדבן, בננה, אבטיח, אננס ועוד הרבה. בכל עמוד מופיע שם הפרי, כך שהילדים לומדים את שמות הפירות תוך כדי משחק.</p></div>
-  <img src="he-book.webp" width="376" height="726" alt="הספר ב־Fruit Book: עמודי פירות לבחירה, חלקם כבר צבועים." loading="lazy" decoding="async">
+  <img class="shot-phone" src="he-book.webp" width="376" height="726" alt="הספר ב־Fruit Book: עמודי פירות לבחירה, חלקם כבר צבועים." loading="lazy" decoding="async"><img class="shot-ipad" src="he-book-ipad.webp" width="468" height="609" alt="הספר ב־Fruit Book: עמודי פירות לבחירה, חלקם כבר צבועים." loading="lazy" decoding="async"><img class="shot-duo" src="he-book-duo.webp" width="427" height="587" alt="הספר ב־Fruit Book: עמודי פירות לבחירה, חלקם כבר צבועים." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap flip">
   <div class="copy"><h2>כלים פשוטים לידיים קטנות</h2><p>צובעים בחופשיות עם המכחול, או נוגעים באזור והוא נצבע בבת אחת. יש מחק לטעויות קטנות, 4 עוביים של מכחול ו־25 צבעים עזים, ואפשר לבטל פעולה כמה פעמים שרוצים.</p></div>
-  <img src="he-fill.webp" width="376" height="726" alt="צביעת תות בכלי המילוי ב־iPhone." loading="lazy" decoding="async">
+  <img class="shot-phone" src="he-fill.webp" width="376" height="726" alt="צביעת תות בכלי המילוי ב־iPhone." loading="lazy" decoding="async"><img class="shot-ipad" src="he-fill-ipad.webp" width="468" height="609" alt="צביעת תות בכלי המילוי ב־iPad." loading="lazy" decoding="async"><img class="shot-duo" src="he-fill-duo.webp" width="427" height="587" alt="צביעת תות בכלי המילוי ב־iPhone Duo." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap">
   <div class="copy"><h2>שום דבר לא הולך לאיבוד</h2><p>כל עמוד נשמר מעצמו, והספר מציג כל ציור בדיוק כמו שהשאירו אותו. אפשר לשמור את הציורים האהובים ביישום ״תמונות״ ולשתף עם המשפחה.</p></div>
-  <img src="he-saved.webp" width="376" height="726" alt="ציור דובדבן גמור עם ההודעה ״נשמר בתמונות״." loading="lazy" decoding="async">
+  <img class="shot-phone" src="he-saved.webp" width="376" height="726" alt="ציור דובדבן גמור עם ההודעה ״נשמר בתמונות״." loading="lazy" decoding="async"><img class="shot-ipad" src="he-saved-ipad.webp" width="468" height="609" alt="ציור דובדבן גמור עם ההודעה ״נשמר בתמונות״." loading="lazy" decoding="async"><img class="shot-duo" src="he-saved-duo.webp" width="427" height="587" alt="ציור דובדבן גמור עם ההודעה ״נשמר בתמונות״." loading="lazy" decoding="async">
 </section>
 <section class="screens wrap">
   <div class="copy"><h2>מתאים לכל מסך</h2><p>Fruit Book מתאים את עצמו ל־iPhone, ל־iPad ולשני המסכים של iPhone Duo. הציורים נשארים חדים בכל מקום, ואף קו לא הולך לאיבוד כשמסובבים או מקפלים את המכשיר.</p></div>

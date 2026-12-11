@@ -43,6 +43,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = "js";</script>
+<script>/* Device pictures. iPad: its Safari presents itself as a Mac; the touch screen and a screen of at least 744 points tell it apart.
+   Unfolded iPhone Duo: a screen of 600-743 points, which no other iPhone or iPad has, and a window at least 600 wide;
+   checked again on every resize, so folding or unfolding swaps the pictures. ?device=ipad or ?device=duo shows them anywhere. */
+(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>=600&&s()<744&&innerWidth>=600))}d();addEventListener('resize',d);})();</script>
 <script src="demo.js" defer></script>
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
@@ -140,6 +144,13 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 }
 @media (prefers-reduced-motion: reduce) { .pencil svg { transition: none; } }
 
+/* Visitors on an iPad or an unfolded iPhone Duo see the app on their own device */
+.feature .shot-ipad, .feature .shot-duo { display: none; }
+html.ipad .feature .shot-phone { display: none; }
+html.ipad .feature .shot-ipad { display: block; width: 468px; }
+html.duo .feature .shot-phone, html.duo .feature .shot-ipad { display: none; }
+html.duo .feature .shot-duo { display: block; width: 427px; }
+
 .langmenu { position: relative; flex: none; }
 .langmenu summary { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18);
   color: #fff; font-size: 16px; font-weight: 800; line-height: 1.3; list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
@@ -196,15 +207,15 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 <main>
 <section class="feature wrap">
   <div class="copy"><h2>24 fruits, one book</h2><p>Apple, strawberry, cherry, banana, watermelon, pineapple and many more. Each page shows the fruit’s name, so children learn the names of fruits while they play.</p></div>
-  <img src="en-book.webp" width="376" height="726" alt="The book in Fruit Book: fruit pages to choose from, some already colored." loading="lazy" decoding="async">
+  <img class="shot-phone" src="en-book.webp" width="376" height="726" alt="The book in Fruit Book: fruit pages to choose from, some already colored." loading="lazy" decoding="async"><img class="shot-ipad" src="en-book-ipad.webp" width="468" height="609" alt="The book in Fruit Book: fruit pages to choose from, some already colored." loading="lazy" decoding="async"><img class="shot-duo" src="en-book-duo.webp" width="427" height="587" alt="The book in Fruit Book: fruit pages to choose from, some already colored." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap flip">
   <div class="copy"><h2>Easy tools for small hands</h2><p>Paint freely with the brush, or tap an area to color it in one go. There’s an eraser for little mistakes, 4 brush sizes and 25 bright colors, and undo works as many times as you like.</p></div>
-  <img src="en-fill.webp" width="376" height="726" alt="Coloring a strawberry with the fill tool on iPhone." loading="lazy" decoding="async">
+  <img class="shot-phone" src="en-fill.webp" width="376" height="726" alt="Coloring a strawberry with the fill tool on iPhone." loading="lazy" decoding="async"><img class="shot-ipad" src="en-fill-ipad.webp" width="468" height="609" alt="Coloring a strawberry with the fill tool on iPad." loading="lazy" decoding="async"><img class="shot-duo" src="en-fill-duo.webp" width="427" height="587" alt="Coloring a strawberry with the fill tool on iPhone Duo." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap">
   <div class="copy"><h2>Nothing gets lost</h2><p>Every page saves itself, and the book shows each picture just as your child left it. Favorite pictures can be saved to Photos and shared with family.</p></div>
-  <img src="en-saved.webp" width="376" height="726" alt="A finished cherry picture with the message “Saved to Photos”." loading="lazy" decoding="async">
+  <img class="shot-phone" src="en-saved.webp" width="376" height="726" alt="A finished cherry picture with the message “Saved to Photos”." loading="lazy" decoding="async"><img class="shot-ipad" src="en-saved-ipad.webp" width="468" height="609" alt="A finished cherry picture with the message “Saved to Photos”." loading="lazy" decoding="async"><img class="shot-duo" src="en-saved-duo.webp" width="427" height="587" alt="A finished cherry picture with the message “Saved to Photos”." loading="lazy" decoding="async">
 </section>
 <section class="screens wrap">
   <div class="copy"><h2>Made for every screen</h2><p>Fruit Book fits iPhone, iPad and both displays of iPhone Duo. Drawings stay sharp everywhere, and not a single stroke is lost when the device is turned or folded.</p></div>

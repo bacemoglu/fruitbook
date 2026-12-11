@@ -43,6 +43,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = "js";</script>
+<script>/* Device pictures. iPad: its Safari presents itself as a Mac; the touch screen and a screen of at least 744 points tell it apart.
+   Unfolded iPhone Duo: a screen of 600-743 points, which no other iPhone or iPad has, and a window at least 600 wide;
+   checked again on every resize, so folding or unfolding swaps the pictures. ?device=ipad or ?device=duo shows them anywhere. */
+(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>=600&&s()<744&&innerWidth>=600))}d();addEventListener('resize',d);})();</script>
 <script src="demo.js" defer></script>
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
@@ -140,6 +144,13 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 }
 @media (prefers-reduced-motion: reduce) { .pencil svg { transition: none; } }
 
+/* Visitors on an iPad or an unfolded iPhone Duo see the app on their own device */
+.feature .shot-ipad, .feature .shot-duo { display: none; }
+html.ipad .feature .shot-phone { display: none; }
+html.ipad .feature .shot-ipad { display: block; width: 468px; }
+html.duo .feature .shot-phone, html.duo .feature .shot-ipad { display: none; }
+html.duo .feature .shot-duo { display: block; width: 427px; }
+
 .langmenu { position: relative; flex: none; }
 .langmenu summary { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18);
   color: #fff; font-size: 16px; font-weight: 800; line-height: 1.3; list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
@@ -196,15 +207,15 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 <main>
 <section class="feature wrap">
   <div class="copy"><h2>24 frutas, um só livro</h2><p>Maçã, morango, cereja, banana, melancia, abacaxi e muitas outras. Cada página mostra o nome da fruta, assim as crianças aprendem os nomes das frutas enquanto brincam.</p></div>
-  <img src="pt-br-book.webp" width="376" height="726" alt="O livro do Fruit Book: páginas de frutas para escolher, algumas já coloridas." loading="lazy" decoding="async">
+  <img class="shot-phone" src="pt-br-book.webp" width="376" height="726" alt="O livro do Fruit Book: páginas de frutas para escolher, algumas já coloridas." loading="lazy" decoding="async"><img class="shot-ipad" src="pt-br-book-ipad.webp" width="468" height="609" alt="O livro do Fruit Book: páginas de frutas para escolher, algumas já coloridas." loading="lazy" decoding="async"><img class="shot-duo" src="pt-br-book-duo.webp" width="427" height="587" alt="O livro do Fruit Book: páginas de frutas para escolher, algumas já coloridas." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap flip">
   <div class="copy"><h2>Ferramentas fáceis para mãos pequenas</h2><p>Pinte livremente com o pincel ou toque em uma área para colori-la de uma vez. Tem borracha para os pequenos erros, 4 tamanhos de pincel e 25 cores vivas, e dá para desfazer quantas vezes quiser.</p></div>
-  <img src="pt-br-fill.webp" width="376" height="726" alt="Colorindo um morango com a ferramenta de preenchimento no iPhone." loading="lazy" decoding="async">
+  <img class="shot-phone" src="pt-br-fill.webp" width="376" height="726" alt="Colorindo um morango com a ferramenta de preenchimento no iPhone." loading="lazy" decoding="async"><img class="shot-ipad" src="pt-br-fill-ipad.webp" width="468" height="609" alt="Colorindo um morango com a ferramenta de preenchimento no iPad." loading="lazy" decoding="async"><img class="shot-duo" src="pt-br-fill-duo.webp" width="427" height="587" alt="Colorindo um morango com a ferramenta de preenchimento no iPhone Duo." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap">
   <div class="copy"><h2>Nada se perde</h2><p>Cada página se salva sozinha, e o livro mostra cada desenho do jeito que a criança deixou. Os desenhos favoritos podem ser salvos no app Fotos e compartilhados com a família.</p></div>
-  <img src="pt-br-saved.webp" width="376" height="726" alt="Um desenho de cereja pronto com a mensagem “Salvo em Fotos”." loading="lazy" decoding="async">
+  <img class="shot-phone" src="pt-br-saved.webp" width="376" height="726" alt="Um desenho de cereja pronto com a mensagem “Salvo em Fotos”." loading="lazy" decoding="async"><img class="shot-ipad" src="pt-br-saved-ipad.webp" width="468" height="609" alt="Um desenho de cereja pronto com a mensagem “Salvo em Fotos”." loading="lazy" decoding="async"><img class="shot-duo" src="pt-br-saved-duo.webp" width="427" height="587" alt="Um desenho de cereja pronto com a mensagem “Salvo em Fotos”." loading="lazy" decoding="async">
 </section>
 <section class="screens wrap">
   <div class="copy"><h2>Para qualquer tela</h2><p>O Fruit Book se adapta ao iPhone, ao iPad e às duas telas do iPhone Duo. Os desenhos ficam nítidos em qualquer lugar, e nenhum traço se perde ao girar ou dobrar o aparelho.</p></div>

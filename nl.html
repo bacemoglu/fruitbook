@@ -43,6 +43,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = "js";</script>
+<script>/* Device pictures. iPad: its Safari presents itself as a Mac; the touch screen and a screen of at least 744 points tell it apart.
+   Unfolded iPhone Duo: a screen of 600-743 points, which no other iPhone or iPad has, and a window at least 600 wide;
+   checked again on every resize, so folding or unfolding swaps the pictures. ?device=ipad or ?device=duo shows them anywhere. */
+(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>=600&&s()<744&&innerWidth>=600))}d();addEventListener('resize',d);})();</script>
 <script src="demo.js" defer></script>
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
@@ -140,6 +144,13 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 }
 @media (prefers-reduced-motion: reduce) { .pencil svg { transition: none; } }
 
+/* Visitors on an iPad or an unfolded iPhone Duo see the app on their own device */
+.feature .shot-ipad, .feature .shot-duo { display: none; }
+html.ipad .feature .shot-phone { display: none; }
+html.ipad .feature .shot-ipad { display: block; width: 468px; }
+html.duo .feature .shot-phone, html.duo .feature .shot-ipad { display: none; }
+html.duo .feature .shot-duo { display: block; width: 427px; }
+
 .langmenu { position: relative; flex: none; }
 .langmenu summary { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18);
   color: #fff; font-size: 16px; font-weight: 800; line-height: 1.3; list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
@@ -196,15 +207,15 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 <main>
 <section class="feature wrap">
   <div class="copy"><h2>24 soorten fruit, één boek</h2><p>Appel, aardbei, kers, banaan, watermeloen, ananas en nog veel meer. Op elke pagina staat de naam van het fruit, zo leren kinderen al spelend de namen van fruitsoorten.</p></div>
-  <img src="nl-book.webp" width="376" height="726" alt="Het boek in Fruit Book: fruitpagina’s om uit te kiezen, een paar al ingekleurd." loading="lazy" decoding="async">
+  <img class="shot-phone" src="nl-book.webp" width="376" height="726" alt="Het boek in Fruit Book: fruitpagina’s om uit te kiezen, een paar al ingekleurd." loading="lazy" decoding="async"><img class="shot-ipad" src="nl-book-ipad.webp" width="468" height="609" alt="Het boek in Fruit Book: fruitpagina’s om uit te kiezen, een paar al ingekleurd." loading="lazy" decoding="async"><img class="shot-duo" src="nl-book-duo.webp" width="427" height="587" alt="Het boek in Fruit Book: fruitpagina’s om uit te kiezen, een paar al ingekleurd." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap flip">
   <div class="copy"><h2>Makkelijk gereedschap voor kleine handjes</h2><p>Verf vrij met het penseel, of tik op een vlak om het in één keer te kleuren. Er is een gum voor kleine foutjes, 4 penseeldiktes en 25 vrolijke kleuren, en ongedaan maken kan zo vaak je wilt.</p></div>
-  <img src="nl-fill.webp" width="376" height="726" alt="Een aardbei inkleuren met het vulgereedschap op iPhone." loading="lazy" decoding="async">
+  <img class="shot-phone" src="nl-fill.webp" width="376" height="726" alt="Een aardbei inkleuren met het vulgereedschap op iPhone." loading="lazy" decoding="async"><img class="shot-ipad" src="nl-fill-ipad.webp" width="468" height="609" alt="Een aardbei inkleuren met het vulgereedschap op iPad." loading="lazy" decoding="async"><img class="shot-duo" src="nl-fill-duo.webp" width="427" height="587" alt="Een aardbei inkleuren met het vulgereedschap op iPhone Duo." loading="lazy" decoding="async">
 </section>
 <section class="feature wrap">
   <div class="copy"><h2>Niets raakt kwijt</h2><p>Elke pagina bewaart zichzelf, en het boek toont elke tekening precies zoals je kind hem achterliet. De mooiste tekeningen bewaar je in Foto’s om met familie te delen.</p></div>
-  <img src="nl-saved.webp" width="376" height="726" alt="Een afgemaakte kersentekening met de melding ‘Bewaard in Foto’s’." loading="lazy" decoding="async">
+  <img class="shot-phone" src="nl-saved.webp" width="376" height="726" alt="Een afgemaakte kersentekening met de melding ‘Bewaard in Foto’s’." loading="lazy" decoding="async"><img class="shot-ipad" src="nl-saved-ipad.webp" width="468" height="609" alt="Een afgemaakte kersentekening met de melding ‘Bewaard in Foto’s’." loading="lazy" decoding="async"><img class="shot-duo" src="nl-saved-duo.webp" width="427" height="587" alt="Een afgemaakte kersentekening met de melding ‘Bewaard in Foto’s’." loading="lazy" decoding="async">
 </section>
 <section class="screens wrap">
   <div class="copy"><h2>Voor elk scherm</h2><p>Fruit Book past zich aan iPhone, iPad en beide schermen van iPhone Duo aan. De tekeningen blijven overal haarscherp, en er gaat geen lijntje verloren als je het apparaat draait of dichtklapt.</p></div>

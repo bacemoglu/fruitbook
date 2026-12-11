@@ -43,6 +43,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = "js";</script>
+<script>/* Device pictures. iPad: its Safari presents itself as a Mac; the touch screen and a screen of at least 744 points tell it apart.
+   Unfolded iPhone Duo: a screen of 600-743 points, which no other iPhone or iPad has, and a window at least 600 wide;
+   checked again on every resize, so folding or unfolding swaps the pictures. ?device=ipad or ?device=duo shows them anywhere. */
+(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>=600&&s()<744&&innerWidth>=600))}d();addEventListener('resize',d);})();</script>
 <script src="demo.js" defer></script>
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
@@ -140,6 +144,13 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 }
 @media (prefers-reduced-motion: reduce) { .pencil svg { transition: none; } }
 
+/* Visitors on an iPad or an unfolded iPhone Duo see the app on their own device */
+.feature .shot-ipad, .feature .shot-duo { display: none; }
+html.ipad .feature .shot-phone { display: none; }
+html.ipad .feature .shot-ipad { display: block; width: 468px; }
+html.duo .feature .shot-phone, html.duo .feature .shot-ipad { display: none; }
+html.duo .feature .shot-duo { display: block; width: 427px; }
+
 .langmenu { position: relative; flex: none; }
 .langmenu summary { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18);
   color: #fff; font-size: 16px; font-weight: 800; line-height: 1.3; list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
@@ -196,15 +207,15 @@ h2 { margin: 0 0 12px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 
 <main>
 <section class="feature wrap">
   <div class="copy"><h2>24種類のフルーツを1冊に</h2><p>りんご、いちご、さくらんぼ、バナナ、すいか、パイナップルなど。各ページにフルーツの名前が表示されるので、遊びながら名前も覚えられます。</p></div>
-  <img src="ja-book.webp" width="376" height="726" alt="Fruit Bookの本の画面：フルーツのページが並び、いくつかはぬり終わっています。" loading="lazy" decoding="async">
+  <img class="shot-phone" src="ja-book.webp" width="376" height="726" alt="Fruit Bookの本の画面：フルーツのページが並び、いくつかはぬり終わっています。" loading="lazy" decoding="async"><img class="shot-ipad" src="ja-book-ipad.webp" width="468" height="609" alt="Fruit Bookの本の画面：フルーツのページが並び、いくつかはぬり終わっています。" loading="lazy" decoding="async"><img class="shot-duo" src="ja-book-duo.webp" width="427" height="587" alt="Fruit Bookの本の画面：フルーツのページが並び、いくつかはぬり終わっています。" loading="lazy" decoding="async">
 </section>
 <section class="feature wrap flip">
   <div class="copy"><h2>小さな手でもかんたんな道具</h2><p>ブラシで自由に描いたり、エリアをタップして一度にぬりつぶしたり。小さな失敗を直せる消しゴム、4種類のブラシの太さ、鮮やかな25色があり、取り消しは何回でもできます。</p></div>
-  <img src="ja-fill.webp" width="376" height="726" alt="iPhoneでぬりつぶしツールを使っていちごをぬっているところ。" loading="lazy" decoding="async">
+  <img class="shot-phone" src="ja-fill.webp" width="376" height="726" alt="iPhoneでぬりつぶしツールを使っていちごをぬっているところ。" loading="lazy" decoding="async"><img class="shot-ipad" src="ja-fill-ipad.webp" width="468" height="609" alt="iPadでぬりつぶしツールを使っていちごをぬっているところ。" loading="lazy" decoding="async"><img class="shot-duo" src="ja-fill-duo.webp" width="427" height="587" alt="iPhone Duoでぬりつぶしツールを使っていちごをぬっているところ。" loading="lazy" decoding="async">
 </section>
 <section class="feature wrap">
   <div class="copy"><h2>描いた絵は消えません</h2><p>どのページも自動で保存され、本の中には描きかけの絵がそのまま残ります。お気に入りの絵は「写真」に保存して、家族と共有できます。</p></div>
-  <img src="ja-saved.webp" width="376" height="726" alt="完成したさくらんぼの絵と「写真に保存しました」のメッセージ。" loading="lazy" decoding="async">
+  <img class="shot-phone" src="ja-saved.webp" width="376" height="726" alt="完成したさくらんぼの絵と「写真に保存しました」のメッセージ。" loading="lazy" decoding="async"><img class="shot-ipad" src="ja-saved-ipad.webp" width="468" height="609" alt="完成したさくらんぼの絵と「写真に保存しました」のメッセージ。" loading="lazy" decoding="async"><img class="shot-duo" src="ja-saved-duo.webp" width="427" height="587" alt="完成したさくらんぼの絵と「写真に保存しました」のメッセージ。" loading="lazy" decoding="async">
 </section>
 <section class="screens wrap">
   <div class="copy"><h2>どの画面にもぴったり</h2><p>Fruit BookはiPhone、iPad、iPhone Duoの両方の画面に対応しています。どこでも線はくっきり。デバイスを回転させたり折りたたんだりしても、描いた線は1本も消えません。</p></div>
