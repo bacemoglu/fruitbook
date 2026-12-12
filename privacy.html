@@ -42,6 +42,7 @@ section { scroll-margin-top: 12px; }
 .meta { color: var(--muted); font-size: 15px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 18px 0; }
 .mail { font-weight: 800; font-size: 19px; word-break: break-all; }
+section:lang(ko) { word-break: keep-all; }
 footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 15px; display: flex; gap: 16px; flex-wrap: wrap; }
 
 .langmenu { position: relative; flex: none; }
@@ -53,7 +54,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 .langmenu .chev { transition: transform .15s ease-out; }
 .langmenu[open] .chev { transform: rotate(180deg); }
 .langmenu ul { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-end: 0; width: max-content; min-width: 220px; max-width: calc(100vw - 40px);
-  max-height: min(72vh, 560px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
+  max-height: min(80vh, 640px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
   box-shadow: 0 16px 36px rgba(20,30,0,.32), 0 2px 6px rgba(20,30,0,.18); }
 .langmenu ul a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 10px;
   color: #26281F; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; }
@@ -72,7 +73,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
       <p class="name"><a href="./">Fruit Book</a></p>
       <p class="tag">A coloring book for little hands</p>
     </div>
-    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li></ul></details>
+    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#it" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#nb" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="#ko" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="#zh-hans" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li></ul></details>
   </div>
 </header>
 <main>
@@ -406,6 +407,126 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>אם היישום ישנה אי פעם את אופן הטיפול בנתונים, אעדכן את המדיניות הזו ואת תווית הפרטיות ב־App Store לפני שהגרסה הזו תשוחרר.</p>
   <p>שאלות על המדיניות: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
 </section>
+<section id="it" lang="it" dir="ltr">
+  <h1>Informativa sulla privacy</h1>
+  <p class="meta">In vigore dal 2 novembre 2026</p>
+  <h2>In sintesi</h2>
+  <p>Fruit Book non raccoglie, conserva né condivide alcuna informazione personale. Tutto ciò che un bambino colora resta sul suo dispositivo.</p>
+  <p>L’app Fruit Book (in turco «Meyve Kitabı») è realizzata da Burak Acemoglu, sviluppatore indipendente. Questa informativa riguarda l’app su iPhone, iPad e iPhone Duo ed è in vigore dal 2 novembre 2026.</p>
+  <h2>Cosa resta sul tuo dispositivo</h2>
+  <ul>
+    <li><strong>Disegni:</strong> ogni pagina che il tuo bambino colora viene salvata sul dispositivo, insieme a una piccola anteprima per la pagina del libro.</li>
+    <li><strong>Impostazioni:</strong> l’app ricorda l’ultimo strumento, il colore e la misura del pennello usati.</li>
+    <li><strong>Backup:</strong> se usi il backup di iCloud o fai il backup su un computer, Apple include questi file, come per qualsiasi app. Questi backup sono regolati dall’informativa sulla privacy di Apple.</li>
+  </ul>
+  <p>Nulla di tutto ciò lascia il dispositivo, e io non posso vederlo. Tocca Cancella per svuotare una pagina, oppure elimina l’app per rimuovere tutti i disegni e le impostazioni.</p>
+  <h2>Foto</h2>
+  <p>Fruit Book chiede l’accesso a Foto solo quando tocchi Salva in Foto. Chiede soltanto di poter aggiungere foto: può salvare il disegno, ma non può vedere, leggere o modificare la tua libreria.</p>
+  <p>Puoi cambiare questa scelta in qualsiasi momento in Impostazioni › Privacy e sicurezza › Foto.</p>
+  <h2>Privacy dei bambini</h2>
+  <p>Fruit Book è pensata per bambini fino a 5 anni ed è presente nella categoria Bambini dell’App Store. Non raccoglie alcuna informazione personale dai bambini, in linea con le leggi sulla privacy dei minori come il COPPA negli Stati Uniti e il GDPR nell’Unione europea.</p>
+  <p>L’app non ha pubblicità, acquisti in-app, link verso l’esterno né modi per contattare altre persone.</p>
+  <h2>Nessuna terza parte</h2>
+  <p>Fruit Book non contiene pubblicità, strumenti di analisi, tracciamento né codice di terze parti. Non ha account né accesso e non si connette a internet, quindi non invia dati né a me né a nessun altro.</p>
+  <p>Anche la sua etichetta sulla privacy nell’App Store indica che non vengono raccolti dati.</p>
+  <h2>Cosa può condividere Apple con me</h2>
+  <p>Fruit Book si acquista sull’App Store, quindi pagamento e download sono gestiti da Apple secondo la sua informativa sulla privacy. Da Apple ricevo solo report di vendita che non ti identificano.</p>
+  <p>Se hai scelto di condividere i dati di analisi con gli sviluppatori di app, Apple può inviarmi report anonimi sugli arresti anomali e statistiche di utilizzo aggregate. Puoi disattivare questa opzione in Impostazioni › Privacy e sicurezza › Analisi e miglioramenti.</p>
+  <h2>Le tue scelte, modifiche e contatti</h2>
+  <p>Non conservo alcun dato personale su di te o sul tuo bambino, quindi non c’è nulla a cui accedere, da correggere o da cancellare. Puoi eliminare tutti i disegni in qualsiasi momento eliminando l’app.</p>
+  <p>Se l’app dovesse cambiare il modo in cui gestisce i dati, aggiornerò questa informativa e l’etichetta sulla privacy dell’App Store prima del rilascio di quella versione.</p>
+  <p>Domande su questa informativa: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="nb" lang="nb" dir="ltr">
+  <h1>Personvernerklæring</h1>
+  <p class="meta">Gjelder fra 2. november 2026</p>
+  <h2>Sammendrag</h2>
+  <p>Fruit Book samler ikke inn, lagrer eller deler noen personopplysninger. Alt et barn tegner, blir værende på enheten.</p>
+  <p>Fruit Book (på tyrkisk «Meyve Kitabı») er laget av Burak Acemoglu, en uavhengig utvikler. Denne erklæringen gjelder appen på iPhone, iPad og iPhone Duo og gjelder fra 2. november 2026.</p>
+  <h2>Dette blir værende på enheten din</h2>
+  <ul>
+    <li><strong>Tegninger:</strong> hver side barnet ditt fargelegger, lagres på enheten sammen med en liten forhåndsvisning til boksiden.</li>
+    <li><strong>Innstillinger:</strong> appen husker sist brukte verktøy, farge og penselstørrelse.</li>
+    <li><strong>Sikkerhetskopier:</strong> hvis du bruker iCloud-sikkerhetskopi eller sikkerhetskopierer til en datamaskin, tar Apple med disse filene, slik som for alle apper. Apples personvernerklæring gjelder for disse sikkerhetskopiene.</li>
+  </ul>
+  <p>Ingenting av dette forlater enheten, og jeg kan ikke se det. Trykk på «Slett alt» for å tømme en side, eller slett appen for å fjerne alle tegninger og innstillinger.</p>
+  <h2>Bilder</h2>
+  <p>Fruit Book ber om tilgang til Bilder bare når du trykker på «Lagre i Bilder». Appen ber bare om å få legge til bilder, så den kan lagre tegningen, men kan ikke se, lese eller endre biblioteket ditt.</p>
+  <p>Du kan endre dette når som helst under Innstillinger › Personvern og sikkerhet › Bilder.</p>
+  <h2>Barns personvern</h2>
+  <p>Fruit Book er laget for barn opptil 5 år og ligger i Barn-kategorien i App Store. Appen samler ikke inn personopplysninger fra barn, i tråd med personvernlover for barn som COPPA i USA og personvernforordningen (GDPR) i EU og EØS.</p>
+  <p>Appen har ingen reklame, ingen kjøp i appen, ingen lenker ut av appen og ingen måte å kontakte andre på.</p>
+  <h2>Ingen tredjeparter</h2>
+  <p>Fruit Book inneholder ingen reklame, analyse, sporing eller kode fra tredjeparter. Den har ingen konto eller pålogging og kobler seg ikke til internett, så den sender ingen data til meg eller andre.</p>
+  <p>Personvernetiketten i App Store viser også at ingen data samles inn.</p>
+  <h2>Hva Apple kan dele med meg</h2>
+  <p>Du kjøper Fruit Book i App Store, så Apple håndterer betaling og nedlasting etter sin egen personvernerklæring. Fra Apple får jeg bare salgsrapporter som ikke identifiserer deg.</p>
+  <p>Hvis du har valgt å dele analysedata med apputviklere, kan Apple sende meg anonyme krasjrapporter og samlet bruksstatistikk. Du kan slå dette av under Innstillinger › Personvern og sikkerhet › Analyse og forbedringer.</p>
+  <h2>Dine valg, endringer og kontakt</h2>
+  <p>Jeg har ingen personopplysninger om deg eller barnet ditt, så det finnes ingenting jeg kan gi innsyn i, rette eller slette. Du kan fjerne alle tegninger når som helst ved å slette appen.</p>
+  <p>Hvis appen noen gang endrer hvordan den behandler data, oppdaterer jeg denne erklæringen og personvernetiketten i App Store før den versjonen kommer ut.</p>
+  <p>Spørsmål om denne erklæringen: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="ko" lang="ko" dir="ltr">
+  <h1>개인정보 처리방침</h1>
+  <p class="meta">시행일: 2026년 11월 2일</p>
+  <h2>요약</h2>
+  <p>Fruit Book은 어떤 개인정보도 수집, 저장, 공유하지 않습니다. 아이가 칠한 그림은 모두 기기 안에만 남습니다.</p>
+  <p>Fruit Book(터키어 이름: Meyve Kitabı)은 개인 개발자 Burak Acemoglu가 만들었습니다. 이 방침은 iPhone, iPad, iPhone Duo용 앱에 적용되며 2026년 11월 2일부터 시행됩니다.</p>
+  <h2>기기에 보관되는 정보</h2>
+  <ul>
+    <li><strong>그림:</strong> 아이가 색칠한 각 페이지는 책 화면에 보여 줄 작은 미리보기와 함께 기기에 저장됩니다.</li>
+    <li><strong>설정:</strong> 마지막으로 사용한 도구, 색, 붓 굵기를 기억합니다.</li>
+    <li><strong>백업:</strong> iCloud 백업이나 컴퓨터 백업을 사용하는 경우, 다른 앱과 마찬가지로 Apple이 이 파일들을 백업에 포함합니다. 이 백업에는 Apple의 개인정보 처리방침이 적용됩니다.</li>
+  </ul>
+  <p>이 정보는 기기 밖으로 나가지 않으며, 저도 볼 수 없습니다. 한 페이지를 지우려면 ‘모두 지우기’를 탭하고, 모든 그림과 설정을 삭제하려면 앱을 삭제하세요.</p>
+  <h2>사진</h2>
+  <p>Fruit Book은 ‘사진에 저장’을 탭할 때만 사진 접근 권한을 요청합니다. 사진 추가 권한만 요청하므로 그림을 저장할 수는 있지만, 사진 보관함을 보거나 읽거나 변경할 수는 없습니다.</p>
+  <p>이 설정은 언제든지 설정 › 개인정보 보호 및 보안 › 사진에서 변경할 수 있습니다.</p>
+  <h2>아동 개인정보 보호</h2>
+  <p>Fruit Book은 5세 이하 어린이를 위해 만든 앱으로, App Store의 ‘어린이’ 카테고리에 등록되어 있습니다. 미국의 COPPA, 유럽 연합의 GDPR 등 아동 개인정보 보호 법률에 따라 아이에게서 어떤 개인정보도 수집하지 않습니다.</p>
+  <p>앱에는 광고, 앱 내 구입, 앱 외부로 연결되는 링크, 다른 사람과 연락하는 기능이 없습니다.</p>
+  <h2>제3자 없음</h2>
+  <p>Fruit Book에는 광고, 분석, 추적 도구나 제3자 코드가 없습니다. 계정이나 로그인이 없고 인터넷에 연결하지 않으므로 저를 포함해 누구에게도 데이터를 보내지 않습니다.</p>
+  <p>App Store의 개인정보 보호 레이블에도 데이터를 수집하지 않는다고 표시되어 있습니다.</p>
+  <h2>Apple이 저와 공유할 수 있는 정보</h2>
+  <p>Fruit Book은 App Store에서 구입하므로 결제와 다운로드는 Apple이 자체 개인정보 처리방침에 따라 처리합니다. 저는 Apple로부터 사용자를 식별할 수 없는 판매 보고서만 받습니다.</p>
+  <p>앱 개발자와 분석 데이터를 공유하도록 선택한 경우, Apple이 익명의 충돌 보고서와 집계된 사용 통계를 저에게 보낼 수 있습니다. 이 기능은 설정 › 개인정보 보호 및 보안 › 분석 및 향상에서 끌 수 있습니다.</p>
+  <h2>선택권, 변경 사항 및 문의</h2>
+  <p>저는 사용자나 아이에 대한 개인정보를 전혀 보관하지 않으므로 열람, 정정, 삭제할 정보도 없습니다. 앱을 삭제하면 언제든지 모든 그림을 지울 수 있습니다.</p>
+  <p>앱의 데이터 처리 방식이 바뀌게 되면, 해당 버전을 출시하기 전에 이 방침과 App Store 개인정보 보호 레이블을 업데이트하겠습니다.</p>
+  <p>이 방침에 관한 문의: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="zh-hans" lang="zh-Hans" dir="ltr">
+  <h1>隐私政策</h1>
+  <p class="meta">生效日期：2026 年 11 月 2 日</p>
+  <h2>概要</h2>
+  <p>Fruit Book 不会收集、存储或共享任何个人信息。孩子画的所有内容都只保留在其设备上。</p>
+  <p>Fruit Book（土耳其语名称：Meyve Kitabı）由独立开发者 Burak Acemoglu 制作。本政策适用于 iPhone、iPad 和 iPhone Duo 上的 App，自 2026 年 11 月 2 日起生效。</p>
+  <h2>保留在你设备上的内容</h2>
+  <ul>
+    <li><strong>作品：</strong>孩子涂过的每一页都会保存在设备上，同时保存一张用于书页的小预览图。</li>
+    <li><strong>设置：</strong>App 会记住上次使用的工具、颜色和画笔粗细。</li>
+    <li><strong>备份：</strong>如果你使用 iCloud 云备份或备份到电脑，Apple 会像对待其他 App 一样把这些文件包含在备份中。这些备份受 Apple 隐私政策约束。</li>
+  </ul>
+  <p>这些内容都不会离开设备，我也无法看到。轻点“清除”可清空一页；删除 App 即可移除所有作品和设置。</p>
+  <h2>照片</h2>
+  <p>只有在你轻点“存储到‘照片’”时，Fruit Book 才会请求访问“照片”。它只请求添加照片的权限，因此可以存储图画，但无法查看、读取或更改你的图库。</p>
+  <p>你可以随时在“设置”›“隐私与安全性”›“照片”中更改此设置。</p>
+  <h2>儿童隐私</h2>
+  <p>Fruit Book 专为 5 岁及以下儿童设计，并列于 App Store 的“儿童”类别。它不会收集儿童的任何个人信息，符合美国 COPPA、欧盟 GDPR 等儿童隐私相关法律的要求。</p>
+  <p>App 中没有广告、App 内购买和通往 App 外的链接，也无法与他人联系。</p>
+  <h2>没有第三方</h2>
+  <p>Fruit Book 不包含广告、分析、跟踪或任何第三方代码。它没有账户，也无需登录，并且不连接互联网，因此不会向我或任何其他人发送数据。</p>
+  <p>它在 App Store 上的隐私标签也显示不收集数据。</p>
+  <h2>Apple 可能与我共享的信息</h2>
+  <p>Fruit Book 通过 App Store 购买，因此付款和下载由 Apple 根据其自身的隐私政策处理。我从 Apple 只会收到无法识别你身份的销售报告。</p>
+  <p>如果你选择与 App 开发者共享分析数据，Apple 可能会向我发送匿名的崩溃报告和汇总的使用统计数据。你可以在“设置”›“隐私与安全性”›“分析与改进”中关闭此功能。</p>
+  <h2>你的选择、政策变更与联系方式</h2>
+  <p>我不持有关于你或你孩子的任何个人数据，因此没有可供访问、更正或删除的数据。你可以随时通过删除 App 来移除所有作品。</p>
+  <p>如果 App 处理数据的方式发生变化，我会在该版本发布之前更新本政策和 App Store 隐私标签。</p>
+  <p>关于本政策的问题：<a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
 </main>
 <footer>
   <span>© 2026 Burak Acemoglu</span>
@@ -441,11 +562,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
       if (b === "pt") return "pt-br";
       if (b === "es") return l === "es" || l === "es-es" ? "es" : "es-419";
       if (b === "iw") b = "he";
+      if (b === "no" || b === "nn") b = "nb";
+      if (b === "zh") { if (/hant|-tw|-hk|-mo/.test(l)) continue; b = "zh-hans"; }
       if (have.indexOf(b) >= 0) return b;
     }
     return "en";
   }
-  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he"]);
+  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he", "it", "nb", "ko", "zh-hans"]);
   var el = id !== "en" && document.getElementById(id);
   if (!el) return;
   history.replaceState(null, "", "#" + id);

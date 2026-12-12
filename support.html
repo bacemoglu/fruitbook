@@ -42,6 +42,7 @@ section { scroll-margin-top: 12px; }
 .meta { color: var(--muted); font-size: 15px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 18px 0; }
 .mail { font-weight: 800; font-size: 19px; word-break: break-all; }
+section:lang(ko) { word-break: keep-all; }
 footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 15px; display: flex; gap: 16px; flex-wrap: wrap; }
 
 .langmenu { position: relative; flex: none; }
@@ -53,7 +54,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 .langmenu .chev { transition: transform .15s ease-out; }
 .langmenu[open] .chev { transform: rotate(180deg); }
 .langmenu ul { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-end: 0; width: max-content; min-width: 220px; max-width: calc(100vw - 40px);
-  max-height: min(72vh, 560px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
+  max-height: min(80vh, 640px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
   box-shadow: 0 16px 36px rgba(20,30,0,.32), 0 2px 6px rgba(20,30,0,.18); }
 .langmenu ul a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 10px;
   color: #26281F; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; }
@@ -72,7 +73,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
       <p class="name"><a href="./">Fruit Book</a></p>
       <p class="tag">A coloring book for little hands</p>
     </div>
-    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li></ul></details>
+    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#it" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#nb" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="#ko" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="#zh-hans" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li></ul></details>
   </div>
 </header>
 <main>
@@ -274,6 +275,78 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>יש פרסומות או רכישות בתוך היישום?</h3>
   <p>לא. משלמים פעם אחת וכל הספר שלכם.</p>
 </section>
+<section id="it" lang="it" dir="ltr">
+  <h1>Assistenza</h1>
+  <p class="lead">Domande, idee o qualcosa che non funziona? Scrivimi.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">Indica anche il tuo dispositivo, per esempio iPad o iPhone Duo.</span></div>
+  <h2>Domande</h2>
+  <h3>Come salvo un disegno in Foto?</h3>
+  <p>Tocca il pulsante di salvataggio in alto a destra, il vassoio con la freccia verso il basso. La prima volta iOS chiede se Fruit Book può aggiungere foto: scegli Consenti.</p>
+  <h3>Non ho consentito l’accesso a Foto. Come posso cambiarlo?</h3>
+  <p>Apri Impostazioni › Privacy e sicurezza › Foto › Fruit Book e consenti l’aggiunta di foto.</p>
+  <h3>Come ricomincio una pagina da capo?</h3>
+  <p>Tocca il pulsante del cestino in alto e scegli Cancella disegno.</p>
+  <h3>Dove vengono conservati i disegni?</h3>
+  <p>Solo sul tuo dispositivo. Ogni pagina si salva da sola e, se elimini l’app, vengono eliminati anche i disegni.</p>
+  <h3>Fruit Book ha bisogno di internet?</h3>
+  <p>No. Funziona ovunque, anche offline.</p>
+  <h3>Ci sono pubblicità o acquisti in-app?</h3>
+  <p>No. Paghi una volta e tutto il libro è tuo.</p>
+</section>
+<section id="nb" lang="nb" dir="ltr">
+  <h1>Kundestøtte</h1>
+  <p class="lead">Har du spørsmål, ideer eller noe som ikke virker? Skriv til meg.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">Fortell gjerne hvilken enhet du bruker, for eksempel iPad eller iPhone Duo.</span></div>
+  <h2>Spørsmål</h2>
+  <h3>Hvordan lagrer jeg en tegning i Bilder?</h3>
+  <p>Trykk på lagre-knappen øverst til høyre, skuffen med en pil ned. Første gang spør iOS om Fruit Book kan legge til bilder: velg Tillat.</p>
+  <h3>Jeg tillot ikke Bilder. Hvordan endrer jeg det?</h3>
+  <p>Åpne Innstillinger › Personvern og sikkerhet › Bilder › Fruit Book, og tillat at appen legger til bilder.</p>
+  <h3>Hvordan begynner jeg på en side på nytt?</h3>
+  <p>Trykk på søppelbøtte-knappen øverst, og velg Slett tegningen.</p>
+  <h3>Hvor lagres tegningene?</h3>
+  <p>Bare på enheten din. Hver side lagres automatisk, og hvis du sletter appen, slettes tegningene også.</p>
+  <h3>Trenger Fruit Book internett?</h3>
+  <p>Nei. Den fungerer overalt, uten nett.</p>
+  <h3>Finnes det reklame eller kjøp i appen?</h3>
+  <p>Nei. Du betaler én gang, så er hele boken din.</p>
+</section>
+<section id="ko" lang="ko" dir="ltr">
+  <h1>지원</h1>
+  <p class="lead">궁금한 점이나 아이디어가 있거나 잘 안 되는 부분이 있나요? 저에게 연락해 주세요.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">사용 중인 기기도 함께 알려 주세요. 예: iPad, iPhone Duo</span></div>
+  <h2>자주 묻는 질문</h2>
+  <h3>그림을 사진 앱에 저장하려면 어떻게 하나요?</h3>
+  <p>오른쪽 위의 저장 버튼(아래쪽 화살표가 있는 트레이 모양)을 탭하세요. 처음 저장할 때 iOS가 Fruit Book이 사진을 추가해도 되는지 물어보면 ‘허용’을 선택하세요.</p>
+  <h3>사진 접근을 허용하지 않았어요. 어떻게 바꾸나요?</h3>
+  <p>설정 › 개인정보 보호 및 보안 › 사진 › Fruit Book으로 이동해 사진 추가를 허용하세요.</p>
+  <h3>페이지를 처음부터 다시 칠하려면 어떻게 하나요?</h3>
+  <p>위쪽의 휴지통 버튼을 탭한 다음 ‘그림 지우기’를 선택하세요.</p>
+  <h3>그린 그림은 어디에 보관되나요?</h3>
+  <p>기기에만 보관돼요. 모든 페이지가 자동으로 저장되고, 앱을 삭제하면 그림도 함께 삭제돼요.</p>
+  <h3>Fruit Book을 쓰려면 인터넷이 필요한가요?</h3>
+  <p>아니요. 인터넷 없이 어디서나 작동해요.</p>
+  <h3>광고나 앱 내 구입이 있나요?</h3>
+  <p>없어요. 한 번 구입하면 책 전체가 내 것이 돼요.</p>
+</section>
+<section id="zh-hans" lang="zh-Hans" dir="ltr">
+  <h1>支持</h1>
+  <p class="lead">有问题、有想法，或者有什么功能不正常？欢迎写信给我。</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">请注明你使用的设备，例如 iPad 或 iPhone Duo。</span></div>
+  <h2>常见问题</h2>
+  <h3>如何把画存储到“照片”？</h3>
+  <p>轻点右上角的存储按钮（带向下箭头的托盘图标）。第一次存储时，iOS 会询问是否允许 Fruit Book 添加照片：请选择“允许”。</p>
+  <h3>我没有允许访问“照片”，该怎么更改？</h3>
+  <p>打开“设置”›“隐私与安全性”›“照片”›“Fruit Book”，然后允许添加照片。</p>
+  <h3>如何重新开始画一页？</h3>
+  <p>轻点顶部的废纸篓按钮，然后选择“清除图画”。</p>
+  <h3>画好的作品保存在哪里？</h3>
+  <p>只保存在你的设备上。每一页都会自动保存；删除 App 后，作品也会一并删除。</p>
+  <h3>Fruit Book 需要联网吗？</h3>
+  <p>不需要。无需联网，随时随地都能用。</p>
+  <h3>有广告或 App 内购买吗？</h3>
+  <p>没有。一次购买，整本书都归你。</p>
+</section>
 </main>
 <footer>
   <span>© 2026 Burak Acemoglu</span>
@@ -309,11 +382,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
       if (b === "pt") return "pt-br";
       if (b === "es") return l === "es" || l === "es-es" ? "es" : "es-419";
       if (b === "iw") b = "he";
+      if (b === "no" || b === "nn") b = "nb";
+      if (b === "zh") { if (/hant|-tw|-hk|-mo/.test(l)) continue; b = "zh-hans"; }
       if (have.indexOf(b) >= 0) return b;
     }
     return "en";
   }
-  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he"]);
+  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he", "it", "nb", "ko", "zh-hans"]);
   var el = id !== "en" && document.getElementById(id);
   if (!el) return;
   history.replaceState(null, "", "#" + id);

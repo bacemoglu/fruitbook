@@ -21,6 +21,10 @@
 <link rel="alternate" hreflang="nl" href="https://fruitbook.app/nl.html">
 <link rel="alternate" hreflang="ar" href="https://fruitbook.app/ar.html">
 <link rel="alternate" hreflang="he" href="https://fruitbook.app/he.html">
+<link rel="alternate" hreflang="it" href="https://fruitbook.app/it.html">
+<link rel="alternate" hreflang="nb" href="https://fruitbook.app/nb.html">
+<link rel="alternate" hreflang="ko" href="https://fruitbook.app/ko.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fruitbook.app/zh-hans.html">
 <link rel="alternate" hreflang="x-default" href="https://fruitbook.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fruit Book">
@@ -35,6 +39,10 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:locale:alternate" content="he_IL">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Fruit Book: Kleurplaten peuter">
 <meta property="og:description" content="Een kleurboek voor kleine handjes: 24 soorten fruit om in te kleuren op iPhone, iPad en iPhone Duo. Zonder reclame, zonder in-app-aankopen, werkt offline.">
 <meta property="og:url" content="https://fruitbook.app/nl.html">
@@ -160,7 +168,7 @@ html.duo .feature .shot-duo { display: block; width: 427px; }
 .langmenu .chev { transition: transform .15s ease-out; }
 .langmenu[open] .chev { transform: rotate(180deg); }
 .langmenu ul { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-end: 0; width: max-content; min-width: 220px; max-width: calc(100vw - 40px);
-  max-height: min(72vh, 560px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
+  max-height: min(80vh, 640px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
   box-shadow: 0 16px 36px rgba(20,30,0,.32), 0 2px 6px rgba(20,30,0,.18); }
 .langmenu ul a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 10px;
   color: #26281F; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; }
@@ -176,13 +184,16 @@ html.duo .feature .shot-duo { display: block; width: 427px; }
 /* Japanese, Arabic and Hebrew: no tightened tracking; Japanese lines break between phrases */
 :lang(ja) h1, :lang(ja) h2, :lang(ar) h1, :lang(ar) h2, :lang(he) h1, :lang(he) h2 { letter-spacing: 0; }
 :lang(ja) h1, :lang(ja) h2, :lang(ja) .lead, :lang(ja) .copy p, :lang(ja) .hint { word-break: auto-phrase; }
+/* Korean and Chinese: no tightened tracking either; Korean lines break between words */
+:lang(ko) h1, :lang(ko) h2, :lang(zh-Hans) h1, :lang(zh-Hans) h2 { letter-spacing: 0; }
+:lang(ko) h1, :lang(ko) h2, :lang(ko) .lead, :lang(ko) .copy p, :lang(ko) .hint { word-break: keep-all; }
 </style>
 </head>
 <body>
 <header class="cover">
   <div class="wrap top">
     <a class="brand" href="nl.html"><img src="app-icon.png" alt="" width="44" height="44">Fruit Book</a>
-    <details class="langmenu"><summary aria-label="Taal: Nederlands"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Nederlands</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Taal"><li><a href="de.html" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="./" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="es.html" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="es-419.html" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="fr.html" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="nl.html" hreflang="nl" aria-current="page"><span lang="nl" dir="ltr">Nederlands</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5.5 12.5 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="pt-br.html" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="tr.html" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="ar.html" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="he.html" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="ja.html" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li></ul></details>
+    <details class="langmenu"><summary aria-label="Taal: Nederlands"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Nederlands</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Taal"><li><a href="de.html" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="./" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="es.html" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="es-419.html" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="fr.html" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="it.html" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="nl.html" hreflang="nl" aria-current="page"><span lang="nl" dir="ltr">Nederlands</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5.5 12.5 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="nb.html" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="pt-br.html" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="tr.html" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="ar.html" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="he.html" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="ja.html" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="ko.html" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="zh-hans.html" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li></ul></details>
   </div>
   <div class="wrap hero">
     <div class="pitch">
