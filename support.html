@@ -12,6 +12,7 @@
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: "FB Rounded"; src: url("nunito-ext.woff") format("woff"); font-weight: 200 1000; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0300-0303, U+0309, U+0323, U+1EA0-1EF9; }
+@font-face { font-family: "FB Rounded"; src: url("nunito-ext2.woff") format("woff"); font-weight: 200 1000; font-display: swap; unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C, U+0401, U+0410-044F, U+0451; }
 
 :root {
   --paper: #FFFDF6; --card: #FFFFFF; --ink: #222326; --muted: #5A5E55; --line: #ECE6D6;
@@ -56,7 +57,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 .langmenu .chev { transition: transform .15s ease-out; }
 .langmenu[open] .chev { transform: rotate(180deg); }
 .langmenu ul { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-end: 0; width: max-content; min-width: 220px; max-width: calc(100vw - 40px);
-  max-height: min(85vh, 760px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
+  max-height: min(85vh, 880px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
   box-shadow: 0 16px 36px rgba(20,30,0,.32), 0 2px 6px rgba(20,30,0,.18); }
 .langmenu ul a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 10px;
   color: #26281F; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; }
@@ -75,7 +76,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
       <p class="name"><a href="./">Fruit Book</a></p>
       <p class="tag">A coloring book for little hands</p>
     </div>
-    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#it" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#nb" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#ro" hreflang="ro"><span lang="ro" dir="ltr">Română</span></a></li><li><a href="#vi" hreflang="vi"><span lang="vi" dir="ltr">Tiếng Việt</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="#ko" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="#zh-hans" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li><li><a href="#zh-hant" hreflang="zh-Hant"><span lang="zh-Hant" dir="ltr">繁體中文</span></a></li></ul></details>
+    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#da" hreflang="da"><span lang="da" dir="ltr">Dansk</span></a></li><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#it" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#nb" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="#pl" hreflang="pl"><span lang="pl" dir="ltr">Polski</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#ro" hreflang="ro"><span lang="ro" dir="ltr">Română</span></a></li><li><a href="#sv" hreflang="sv"><span lang="sv" dir="ltr">Svenska</span></a></li><li><a href="#vi" hreflang="vi"><span lang="vi" dir="ltr">Tiếng Việt</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ru" hreflang="ru"><span lang="ru" dir="ltr">Русский</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="#ko" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="#zh-hans" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li><li><a href="#zh-hant" hreflang="zh-Hant"><span lang="zh-Hant" dir="ltr">繁體中文</span></a></li></ul></details>
   </div>
 </header>
 <main>
@@ -93,9 +94,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Where are the paintings kept?</h3>
   <p>Only on your device. Every page saves itself, and deleting the app deletes the paintings too.</p>
   <h3>Does Fruit Book need the internet?</h3>
-  <p>No. It works anywhere, offline.</p>
+  <p>Not for coloring: that works anywhere, offline. From version 1.3, the internet is needed only to buy the whole book or to confirm that you already have it.</p>
   <h3>Are there ads or in-app purchases?</h3>
-  <p>No. You pay once and the whole book is yours.</p>
+  <p>There are no ads and no subscriptions. You pay once and the whole book is yours. From version 1.3, you pay inside the app, with a single purchase.</p>
+  <h3>I already bought Fruit Book. Do I have to pay again?</h3>
+  <p>No. If you got the app before version 1.3, the whole book opens by itself. It stays that way if you delete the app and install it again; just use the same Apple Account.</p>
+  <h3>How do I open the book I bought on a new device?</h3>
+  <p>Install the app with the same Apple Account and the fruits open by themselves. If they don’t, tap the (i) button on the book page, solve the addition and choose “Restore purchases”.</p>
 </section>
 <section id="tr" lang="tr" dir="ltr">
   <h1>Destek</h1>
@@ -111,9 +116,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Resimler nerede saklanıyor?</h3>
   <p>Yalnızca cihazınızda. Her sayfa kendiliğinden kaydedilir; uygulamayı silerseniz resimler de silinir.</p>
   <h3>İnternet gerekiyor mu?</h3>
-  <p>Hayır. Her yerde, internetsiz çalışır.</p>
+  <p>Boyamak için gerekmez: her yerde, internetsiz çalışır. 1.3 sürümünden itibaren internet yalnızca kitabın tamamını satın alırken ya da daha önce satın aldığınızı doğrularken gerekir.</p>
   <h3>Reklam ya da uygulama içi satın alma var mı?</h3>
-  <p>Hayır. Bir kez ödersiniz, kitabın tamamı sizin olur.</p>
+  <p>Reklam ve abonelik yoktur. Bir kez ödersiniz, kitabın tamamı sizin olur. 1.3 sürümünden itibaren bu ödeme uygulamanın içinde, tek bir satın almayla yapılır.</p>
+  <h3>Uygulamayı daha önce satın aldım. Yeniden ödeyecek miyim?</h3>
+  <p>Hayır. Uygulamayı 1.3 sürümünden önce aldıysanız kitabın tamamı kendiliğinden açılır. Silip yeniden yükleseniz de öyle kalır; aynı Apple hesabını kullanmanız yeter.</p>
+  <h3>Satın aldığım kitabı yeni cihazımda nasıl açarım?</h3>
+  <p>Uygulamayı aynı Apple hesabıyla yükleyin, meyveler kendiliğinden açılır. Açılmazsa kitap sayfasındaki (i) düğmesine dokunun, toplama işlemini çözün ve “Satın alımları geri yükle”yi seçin.</p>
 </section>
 <section id="de" lang="de" dir="ltr">
   <h1>Support</h1>
@@ -129,9 +138,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Wo werden die Bilder gespeichert?</h3>
   <p>Nur auf Ihrem Gerät. Jede Seite speichert sich von selbst, und wenn Sie die App löschen, werden auch die Bilder gelöscht.</p>
   <h3>Braucht Fruit Book Internet?</h3>
-  <p>Nein. Die App funktioniert überall, auch offline.</p>
+  <p>Zum Ausmalen nicht: Das geht überall, auch offline. Ab Version 1.3 wird das Internet nur gebraucht, um das ganze Buch zu kaufen oder zu bestätigen, dass Sie es schon haben.</p>
   <h3>Gibt es Werbung oder In-App-Käufe?</h3>
-  <p>Nein. Sie bezahlen einmal, und das ganze Buch gehört Ihnen.</p>
+  <p>Es gibt keine Werbung und keine Abos. Sie bezahlen einmal, und das ganze Buch gehört Ihnen. Ab Version 1.3 bezahlen Sie in der App, mit einem einzigen Kauf.</p>
+  <h3>Ich habe Fruit Book schon gekauft. Muss ich noch einmal bezahlen?</h3>
+  <p>Nein. Wenn Sie die App vor Version 1.3 geladen haben, öffnet sich das ganze Buch von selbst. Das bleibt auch so, wenn Sie die App löschen und neu installieren. Verwenden Sie einfach denselben Apple Account.</p>
+  <h3>Wie öffne ich das gekaufte Buch auf einem neuen Gerät?</h3>
+  <p>Installieren Sie die App mit demselben Apple Account, dann öffnen sich die Früchte von selbst. Falls nicht, tippen Sie auf der Buchseite auf das (i), lösen Sie die Rechenaufgabe und wählen Sie „Käufe wiederherstellen“.</p>
 </section>
 <section id="fr" lang="fr" dir="ltr">
   <h1>Assistance</h1>
@@ -147,9 +160,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Où sont conservés les dessins ?</h3>
   <p>Uniquement sur votre appareil. Chaque page s’enregistre toute seule, et supprimer l’app supprime aussi les dessins.</p>
   <h3>Fruit Book a-t-il besoin d’Internet ?</h3>
-  <p>Non. L’app fonctionne partout, hors ligne.</p>
+  <p>Pas pour colorier : l’app fonctionne partout, hors ligne. À partir de la version 1.3, Internet sert uniquement à acheter le livre complet ou à vérifier que vous l’avez déjà.</p>
   <h3>Y a-t-il des publicités ou des achats intégrés ?</h3>
-  <p>Non. Vous payez une seule fois et tout le livre est à vous.</p>
+  <p>Il n’y a ni publicité ni abonnement. Vous payez une seule fois et tout le livre est à vous. À partir de la version 1.3, vous payez dans l’app, en un seul achat.</p>
+  <h3>J’ai déjà acheté Fruit Book. Dois-je payer à nouveau ?</h3>
+  <p>Non. Si vous avez obtenu l’app avant la version 1.3, tout le livre s’ouvre automatiquement. C’est aussi le cas si vous supprimez l’app puis la réinstallez : utilisez simplement le même compte Apple.</p>
+  <h3>Comment ouvrir le livre acheté sur un nouvel appareil ?</h3>
+  <p>Installez l’app avec le même compte Apple et les fruits s’ouvrent automatiquement. Sinon, touchez le (i) sur la page du livre, faites l’addition et choisissez « Restaurer les achats ».</p>
 </section>
 <section id="es" lang="es-ES" dir="ltr">
   <h1>Soporte</h1>
@@ -165,9 +182,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>¿Dónde se guardan los dibujos?</h3>
   <p>Solo en tu dispositivo. Cada página se guarda sola y, si eliminas la app, también se eliminan los dibujos.</p>
   <h3>¿Fruit Book necesita internet?</h3>
-  <p>No. Funciona en cualquier sitio, sin conexión.</p>
+  <p>Para colorear, no: funciona en cualquier sitio, sin conexión. A partir de la versión 1.3, internet solo hace falta para comprar el libro completo o para comprobar que ya lo tienes.</p>
   <h3>¿Hay anuncios o compras dentro de la app?</h3>
-  <p>No. Pagas una vez y todo el libro es tuyo.</p>
+  <p>No hay anuncios ni suscripciones. Pagas una vez y todo el libro es tuyo. A partir de la versión 1.3, se paga dentro de la app, con una única compra.</p>
+  <h3>Ya he comprado Fruit Book. ¿Tengo que volver a pagar?</h3>
+  <p>No. Si conseguiste la app antes de la versión 1.3, el libro completo se abre solo. Seguirá así aunque borres la app y la vuelvas a instalar: basta con usar la misma cuenta de Apple.</p>
+  <h3>¿Cómo abro en un dispositivo nuevo el libro que he comprado?</h3>
+  <p>Instala la app con la misma cuenta de Apple y las frutas se abren solas. Si no se abren, toca el botón (i) en la página del libro, resuelve la suma y elige «Restaurar compras».</p>
 </section>
 <section id="es-419" lang="es-419" dir="ltr">
   <h1>Soporte</h1>
@@ -183,9 +204,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>¿Dónde se guardan los dibujos?</h3>
   <p>Solo en tu dispositivo. Cada página se guarda sola y, si eliminas la app, también se eliminan los dibujos.</p>
   <h3>¿Fruit Book necesita internet?</h3>
-  <p>No. Funciona en cualquier lugar, sin conexión.</p>
+  <p>Para colorear, no: funciona en cualquier lugar, sin conexión. A partir de la versión 1.3, internet solo se necesita para comprar el libro completo o para verificar que ya lo tienes.</p>
   <h3>¿Hay anuncios o compras dentro de la app?</h3>
-  <p>No. Pagas una vez y todo el libro es tuyo.</p>
+  <p>No hay anuncios ni suscripciones. Pagas una vez y todo el libro es tuyo. A partir de la versión 1.3, se paga dentro de la app, con una sola compra.</p>
+  <h3>Ya compré Fruit Book. ¿Tengo que volver a pagar?</h3>
+  <p>No. Si obtuviste la app antes de la versión 1.3, el libro completo se abre solo. Seguirá así aunque borres la app y la vuelvas a instalar: solo usa la misma cuenta de Apple.</p>
+  <h3>¿Cómo abro en un dispositivo nuevo el libro que compré?</h3>
+  <p>Instala la app con la misma cuenta de Apple y las frutas se abren solas. Si no se abren, toca el botón (i) en la página del libro, resuelve la suma y elige “Restaurar compras”.</p>
 </section>
 <section id="pt-br" lang="pt-BR" dir="ltr">
   <h1>Suporte</h1>
@@ -201,9 +226,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Onde ficam os desenhos?</h3>
   <p>Só no seu aparelho. Cada página se salva sozinha, e apagar o app apaga também os desenhos.</p>
   <h3>O Fruit Book precisa de internet?</h3>
-  <p>Não. Ele funciona em qualquer lugar, offline.</p>
+  <p>Para colorir, não: o app funciona em qualquer lugar, offline. A partir da versão 1.3, a internet só é necessária para comprar o livro completo ou para confirmar que você já o comprou.</p>
   <h3>Tem anúncios ou compras dentro do app?</h3>
-  <p>Não. Você paga uma vez e o livro inteiro é seu.</p>
+  <p>Não há anúncios nem assinaturas. Você paga uma vez e o livro inteiro é seu. A partir da versão 1.3, o pagamento é feito dentro do app, em uma única compra.</p>
+  <h3>Já comprei o Fruit Book. Preciso pagar de novo?</h3>
+  <p>Não. Se você obteve o app antes da versão 1.3, o livro completo abre sozinho. Isso não muda se você apagar o app e instalar de novo: basta usar a mesma Conta Apple.</p>
+  <h3>Como abro em um novo dispositivo o livro que comprei?</h3>
+  <p>Instale o app com a mesma Conta Apple e as frutas abrem sozinhas. Se não abrirem, toque no botão (i) na página do livro, resolva a soma e escolha “Restaurar compras”.</p>
 </section>
 <section id="ja" lang="ja" dir="ltr">
   <h1>サポート</h1>
@@ -219,9 +248,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>描いた絵はどこに保存されますか？</h3>
   <p>お使いのデバイスの中だけです。どのページも自動で保存され、Appを削除すると絵も削除されます。</p>
   <h3>インターネット接続は必要ですか？</h3>
-  <p>いいえ。オフラインでどこでも遊べます。</p>
+  <p>ぬりえには必要ありません。オフラインでどこでも遊べます。バージョン1.3以降でインターネットが必要になるのは、すべてのページを購入するときと、購入済みかどうかを確認するときだけです。</p>
   <h3>広告やApp内課金はありますか？</h3>
-  <p>ありません。一度購入すれば、すべてのページで遊べます。</p>
+  <p>広告もサブスクリプションもありません。一度購入すれば、すべてのページで遊べます。バージョン1.3以降は、App内での1回の購入でお支払いいただきます。</p>
+  <h3>すでにFruit Bookを購入しました。もう一度支払う必要がありますか？</h3>
+  <p>いいえ。バージョン1.3より前にAppを入手された場合は、すべてのページが自動的に開きます。Appを削除して入れ直しても同じです。同じApple Accountをお使いください。</p>
+  <h3>購入したページを新しいデバイスで開くには？</h3>
+  <p>同じApple AccountでAppをインストールすると、フルーツのページが自動的に開きます。開かない場合は、本の画面の（i）ボタンをタップし、たし算の答えを入力して「購入を復元」を選んでください。</p>
 </section>
 <section id="nl" lang="nl" dir="ltr">
   <h1>Support</h1>
@@ -237,9 +270,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Waar worden de tekeningen bewaard?</h3>
   <p>Alleen op je apparaat. Elke pagina bewaart zichzelf, en als je de app verwijdert, worden de tekeningen ook verwijderd.</p>
   <h3>Heeft Fruit Book internet nodig?</h3>
-  <p>Nee. De app werkt overal, ook offline.</p>
+  <p>Niet om te kleuren: dat werkt overal, ook offline. Vanaf versie 1.3 is internet alleen nodig om het hele boek te kopen of om te bevestigen dat je het al hebt.</p>
   <h3>Zijn er advertenties of in-app-aankopen?</h3>
-  <p>Nee. Je betaalt één keer en het hele boek is van jou.</p>
+  <p>Er zijn geen advertenties en geen abonnementen. Je betaalt één keer en het hele boek is van jou. Vanaf versie 1.3 betaal je in de app, met één aankoop.</p>
+  <h3>Ik heb Fruit Book al gekocht. Moet ik opnieuw betalen?</h3>
+  <p>Nee. Als je de app vóór versie 1.3 hebt gedownload, gaat het hele boek vanzelf open. Dat blijft zo als je de app verwijdert en opnieuw installeert: gebruik gewoon hetzelfde Apple Account.</p>
+  <h3>Hoe open ik het gekochte boek op een nieuw apparaat?</h3>
+  <p>Installeer de app met hetzelfde Apple Account, dan gaan de pagina’s vanzelf open. Gebeurt dat niet, tik dan op de pagina met het boek op de knop (i), reken de som uit en kies ‘Herstel aankopen’.</p>
 </section>
 <section id="ar" lang="ar" dir="rtl">
   <h1>الدعم</h1>
@@ -255,9 +292,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>أين تُحفظ الرسومات؟</h3>
   <p>على جهازك فقط. تُحفظ كل صفحة تلقائيًا، وعند حذف التطبيق تُحذف الرسومات أيضًا.</p>
   <h3>هل يحتاج Fruit Book إلى الإنترنت؟</h3>
-  <p>لا. يعمل في أي مكان دون إنترنت.</p>
+  <p>ليس للتلوين: فالتطبيق يعمل في أي مكان دون إنترنت. واعتبارًا من الإصدار 1.3، لا يلزم الإنترنت إلا لشراء الكتاب كاملًا أو للتأكد من أنك اشتريته من قبل.</p>
   <h3>هل توجد إعلانات أو عمليات شراء داخل التطبيق؟</h3>
-  <p>لا. تدفع مرة واحدة ويصبح الكتاب كله لك.</p>
+  <p>لا توجد إعلانات ولا اشتراكات. تدفع مرة واحدة ويصبح الكتاب كله لك. واعتبارًا من الإصدار 1.3، يكون الدفع داخل التطبيق بعملية شراء واحدة.</p>
+  <h3>اشتريت Fruit Book من قبل. هل عليّ أن أدفع مرة أخرى؟</h3>
+  <p>لا. إذا حصلت على التطبيق قبل الإصدار 1.3، فسيُفتح الكتاب كله تلقائيًا. ويبقى الأمر كذلك إذا حذفت التطبيق وأعدت تثبيته: يكفي أن تستخدم حساب Apple نفسه.</p>
+  <h3>كيف أفتح الكتاب الذي اشتريته على جهاز جديد؟</h3>
+  <p>ثبّت التطبيق باستخدام حساب Apple نفسه وستُفتح الفواكه تلقائيًا. وإذا لم تُفتح، المس زر (i) في صفحة الكتاب واحسب ناتج الجمع ثم اختر «استعادة المشتريات».</p>
 </section>
 <section id="he" lang="he" dir="rtl">
   <h1>תמיכה</h1>
@@ -273,9 +314,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>איפה נשמרים הציורים?</h3>
   <p>רק במכשיר שלכם. כל עמוד נשמר מעצמו, ומחיקת היישום מוחקת גם את הציורים.</p>
   <h3>האם Fruit Book צריך אינטרנט?</h3>
-  <p>לא. הוא עובד בכל מקום, גם בלי אינטרנט.</p>
+  <p>לצביעה לא: היישום עובד בכל מקום, גם בלי אינטרנט. החל מגרסה 1.3 צריך אינטרנט רק כדי לרכוש את הספר המלא או כדי לוודא שכבר רכשתם אותו.</p>
   <h3>יש פרסומות או רכישות בתוך היישום?</h3>
-  <p>לא. משלמים פעם אחת וכל הספר שלכם.</p>
+  <p>אין פרסומות ואין מינויים. משלמים פעם אחת וכל הספר שלכם. החל מגרסה 1.3 משלמים בתוך היישום, ברכישה אחת.</p>
+  <h3>כבר קניתי את Fruit Book. צריך לשלם שוב?</h3>
+  <p>לא. אם הורדתם את היישום לפני גרסה 1.3, כל הספר נפתח מעצמו. כך יהיה גם אם תמחקו את היישום ותתקינו אותו מחדש: רק צריך להשתמש באותו חשבון Apple.</p>
+  <h3>איך פותחים במכשיר חדש את הספר שקניתי?</h3>
+  <p>מתקינים את היישום עם אותו חשבון Apple והפירות נפתחים מעצמם. אם הם לא נפתחים, נוגעים בכפתור (i) בעמוד הספר, פותרים את תרגיל החיבור ובוחרים ״שחזור רכישות״.</p>
 </section>
 <section id="it" lang="it" dir="ltr">
   <h1>Assistenza</h1>
@@ -291,9 +336,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Dove vengono conservati i disegni?</h3>
   <p>Solo sul tuo dispositivo. Ogni pagina si salva da sola e, se elimini l’app, vengono eliminati anche i disegni.</p>
   <h3>Fruit Book ha bisogno di internet?</h3>
-  <p>No. Funziona ovunque, anche offline.</p>
+  <p>Per colorare no: funziona ovunque, anche offline. Dalla versione 1.3, internet serve solo per acquistare il libro completo o per verificare che lo hai già.</p>
   <h3>Ci sono pubblicità o acquisti in-app?</h3>
-  <p>No. Paghi una volta e tutto il libro è tuo.</p>
+  <p>Non ci sono pubblicità né abbonamenti. Paghi una volta e tutto il libro è tuo. Dalla versione 1.3 si paga nell’app, con un unico acquisto.</p>
+  <h3>Ho già comprato Fruit Book. Devo pagare di nuovo?</h3>
+  <p>No. Se hai ottenuto l’app prima della versione 1.3, il libro completo si apre da solo. Resta così anche se elimini l’app e la installi di nuovo: basta usare lo stesso Apple Account.</p>
+  <h3>Come apro su un nuovo dispositivo il libro che ho comprato?</h3>
+  <p>Installa l’app con lo stesso Apple Account e i frutti si aprono da soli. Se non si aprono, tocca il pulsante (i) nella pagina del libro, risolvi l’addizione e scegli «Ripristina acquisti».</p>
 </section>
 <section id="nb" lang="nb" dir="ltr">
   <h1>Kundestøtte</h1>
@@ -309,9 +358,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Hvor lagres tegningene?</h3>
   <p>Bare på enheten din. Hver side lagres automatisk, og hvis du sletter appen, slettes tegningene også.</p>
   <h3>Trenger Fruit Book internett?</h3>
-  <p>Nei. Den fungerer overalt, uten nett.</p>
+  <p>Ikke for å fargelegge: det fungerer overalt, uten nett. Fra versjon 1.3 trengs internett bare for å kjøpe hele boken eller bekrefte at du allerede har den.</p>
   <h3>Finnes det reklame eller kjøp i appen?</h3>
-  <p>Nei. Du betaler én gang, så er hele boken din.</p>
+  <p>Det finnes ingen reklame og ingen abonnementer. Du betaler én gang, så er hele boken din. Fra versjon 1.3 betaler du i appen, med ett enkelt kjøp.</p>
+  <h3>Jeg har allerede kjøpt Fruit Book. Må jeg betale på nytt?</h3>
+  <p>Nei. Hvis du lastet ned appen før versjon 1.3, åpnes hele boken av seg selv. Slik er det også hvis du sletter appen og installerer den på nytt: bare bruk den samme Apple-kontoen.</p>
+  <h3>Hvordan åpner jeg den kjøpte boken på en ny enhet?</h3>
+  <p>Installer appen med den samme Apple-kontoen, så åpnes fruktene av seg selv. Hvis de ikke gjør det, trykker du på (i)-knappen på boksiden, regner ut regnestykket og velger «Gjenopprett kjøp».</p>
 </section>
 <section id="ko" lang="ko" dir="ltr">
   <h1>지원</h1>
@@ -327,9 +380,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>그린 그림은 어디에 보관되나요?</h3>
   <p>기기에만 보관돼요. 모든 페이지가 자동으로 저장되고, 앱을 삭제하면 그림도 함께 삭제돼요.</p>
   <h3>Fruit Book을 쓰려면 인터넷이 필요한가요?</h3>
-  <p>아니요. 인터넷 없이 어디서나 작동해요.</p>
+  <p>색칠할 때는 필요 없어요. 인터넷 없이 어디서나 작동해요. 버전 1.3부터는 책 전체를 구입하거나 이미 구입했는지 확인할 때만 인터넷이 필요해요.</p>
   <h3>광고나 앱 내 구입이 있나요?</h3>
-  <p>없어요. 한 번 구입하면 책 전체가 내 것이 돼요.</p>
+  <p>광고도, 구독도 없어요. 한 번 구입하면 책 전체가 내 것이 돼요. 버전 1.3부터는 앱 안에서 한 번만 결제하면 돼요.</p>
+  <h3>이미 Fruit Book을 구입했어요. 다시 결제해야 하나요?</h3>
+  <p>아니요. 버전 1.3이 나오기 전에 앱을 받았다면 책 전체가 저절로 열려요. 앱을 삭제했다가 다시 설치해도 마찬가지예요. 같은 Apple 계정을 사용하기만 하면 돼요.</p>
+  <h3>구입한 책을 새 기기에서 열려면 어떻게 하나요?</h3>
+  <p>같은 Apple 계정으로 앱을 설치하면 과일이 저절로 열려요. 열리지 않으면 책 화면에서 (i) 버튼을 탭하고 덧셈 문제를 푼 다음 ‘구입 항목 복원’을 선택하세요.</p>
 </section>
 <section id="zh-hans" lang="zh-Hans" dir="ltr">
   <h1>支持</h1>
@@ -345,9 +402,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>画好的作品保存在哪里？</h3>
   <p>只保存在你的设备上。每一页都会自动保存；删除 App 后，作品也会一并删除。</p>
   <h3>Fruit Book 需要联网吗？</h3>
-  <p>不需要。无需联网，随时随地都能用。</p>
+  <p>涂色时不需要：无需联网，随时随地都能用。从 1.3 版起，只有在购买整本书或确认你已经购买时才需要联网。</p>
   <h3>有广告或 App 内购买吗？</h3>
-  <p>没有。一次购买，整本书都归你。</p>
+  <p>没有广告，也没有订阅。一次购买，整本书都归你。从 1.3 版起，在 App 内一次性付款即可。</p>
+  <h3>我已经买过 Fruit Book，需要再付一次钱吗？</h3>
+  <p>不需要。如果你在 1.3 版之前就已获取这款 App，整本书会自动解锁。即使删除 App 后重新安装也一样，只要使用同一个 Apple 账户即可。</p>
+  <h3>如何在新设备上打开已购买的书？</h3>
+  <p>使用同一个 Apple 账户安装 App，水果会自动解锁。如果没有解锁，请在书的页面轻点 (i) 按钮，算出加法的答案，然后选择“恢复购买”。</p>
 </section>
 <section id="vi" lang="vi" dir="ltr">
   <h1>Hỗ trợ</h1>
@@ -363,9 +424,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Các bức tranh được lưu ở đâu?</h3>
   <p>Chỉ trên thiết bị của bạn. Mỗi trang đều được tự động lưu, và khi xóa ứng dụng thì các bức tranh cũng bị xóa theo.</p>
   <h3>Fruit Book có cần Internet không?</h3>
-  <p>Không. Ứng dụng dùng được ở mọi nơi, kể cả khi không có Internet.</p>
+  <p>Khi tô màu thì không: ứng dụng dùng được ở mọi nơi, kể cả khi không có Internet. Từ phiên bản 1.3, chỉ cần Internet khi mua cả cuốn sách hoặc khi xác nhận rằng bạn đã mua.</p>
   <h3>Có quảng cáo hay mua hàng trong ứng dụng không?</h3>
-  <p>Không. Bạn chỉ trả tiền một lần và cả cuốn sách là của bạn.</p>
+  <p>Không có quảng cáo và không có gói đăng ký. Bạn chỉ trả tiền một lần và cả cuốn sách là của bạn. Từ phiên bản 1.3, bạn trả tiền ngay trong ứng dụng, bằng một lần mua duy nhất.</p>
+  <h3>Tôi đã mua Fruit Book rồi. Tôi có phải trả tiền lần nữa không?</h3>
+  <p>Không. Nếu bạn đã tải ứng dụng trước phiên bản 1.3, cả cuốn sách sẽ tự động mở. Khi bạn xóa rồi cài lại ứng dụng thì vẫn vậy: chỉ cần dùng đúng Tài khoản Apple đó.</p>
+  <h3>Làm sao để mở cuốn sách đã mua trên thiết bị mới?</h3>
+  <p>Cài ứng dụng bằng đúng Tài khoản Apple đó và các loại quả sẽ tự động mở. Nếu không, hãy chạm vào nút (i) ở trang sách, tính phép cộng và chọn “Khôi phục giao dịch mua”.</p>
 </section>
 <section id="ro" lang="ro" dir="ltr">
   <h1>Asistență</h1>
@@ -381,9 +446,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>Unde sunt păstrate desenele?</h3>
   <p>Doar pe dispozitivul tău. Fiecare pagină se salvează singură, iar dacă ștergi aplicația, se șterg și desenele.</p>
   <h3>Fruit Book are nevoie de internet?</h3>
-  <p>Nu. Funcționează oriunde, și offline.</p>
+  <p>Pentru colorat, nu: funcționează oriunde, și offline. Începând cu versiunea 1.3, internetul este necesar doar pentru a cumpăra cartea completă sau pentru a confirma că o ai deja.</p>
   <h3>Există reclame sau achiziții în aplicație?</h3>
-  <p>Nu. Plătești o singură dată și toată cartea e a ta.</p>
+  <p>Nu există nici reclame, nici abonamente. Plătești o singură dată și toată cartea e a ta. Începând cu versiunea 1.3, plătești în aplicație, printr-o singură achiziție.</p>
+  <h3>Am cumpărat deja Fruit Book. Trebuie să plătesc din nou?</h3>
+  <p>Nu. Dacă ai descărcat aplicația înainte de versiunea 1.3, toată cartea se deschide singură. Așa rămâne și dacă ștergi aplicația și o instalezi din nou: folosește doar același cont Apple.</p>
+  <h3>Cum deschid pe un dispozitiv nou cartea cumpărată?</h3>
+  <p>Instalează aplicația cu același cont Apple și fructele se deschid singure. Dacă nu se deschid, atinge butonul (i) de pe pagina cărții, fă adunarea și alege „Restaurează achizițiile”.</p>
 </section>
 <section id="zh-hant" lang="zh-Hant" dir="ltr">
   <h1>支援</h1>
@@ -399,9 +468,101 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <h3>畫好的作品存放在哪裡？</h3>
   <p>只存放在你的裝置上。每一頁都會自動儲存；刪除 App 後，作品也會一併刪除。</p>
   <h3>Fruit Book 需要連上網路嗎？</h3>
-  <p>不需要。不用網路，隨時隨地都能用。</p>
+  <p>著色時不需要：不用網路，隨時隨地都能用。從 1.3 版起，只有在購買整本書或確認你已經購買時才需要網路。</p>
   <h3>有廣告或 App 內購買項目嗎？</h3>
-  <p>沒有。一次購買，整本書都屬於你。</p>
+  <p>沒有廣告，也沒有訂閱。一次購買，整本書都屬於你。從 1.3 版起，在 App 內一次付款即可。</p>
+  <h3>我已經買過 Fruit Book，需要再付一次錢嗎？</h3>
+  <p>不需要。如果你在 1.3 版之前就已取得這個 App，整本書會自動解鎖。就算刪除 App 後重新安裝也一樣，只要使用同一個 Apple 帳號即可。</p>
+  <h3>如何在新裝置上打開已購買的書？</h3>
+  <p>用同一個 Apple 帳號安裝 App，水果就會自動解鎖。如果沒有解鎖，請在書的頁面點一下 (i) 按鈕，算出加法的答案，然後選擇「回復購買項目」。</p>
+</section>
+<section id="da" lang="da" dir="ltr">
+  <h1>Support</h1>
+  <p class="lead">Har du spørgsmål eller idéer, eller er der noget, der ikke virker? Skriv til mig.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">Skriv gerne, hvilken enhed du bruger, for eksempel iPad eller iPhone Duo.</span></div>
+  <h2>Spørgsmål</h2>
+  <h3>Hvordan gemmer jeg et billede i Fotos?</h3>
+  <p>Tryk på gem-knappen øverst til højre, bakken med en pil ned. Først åbnes ”Spørg en voksen”: Regn stykket ud, og skriv svaret. Første gang spørger iOS, om Fruit Book må tilføje fotos: Vælg Tillad.</p>
+  <h3>Jeg gav ikke adgang til Fotos. Hvordan ændrer jeg det?</h3>
+  <p>Åbn Indstillinger › Anonymitet &amp; sikkerhed › Fotos › Fruit Book, og giv appen lov til at tilføje fotos.</p>
+  <h3>Hvordan starter jeg forfra på en side?</h3>
+  <p>Tryk på papirkurven øverst, og vælg Ryd billedet.</p>
+  <h3>Hvor gemmes tegningerne?</h3>
+  <p>Kun på din enhed. Hver side gemmer sig selv, og hvis du sletter appen, slettes tegningerne også.</p>
+  <h3>Skal Fruit Book bruge internet?</h3>
+  <p>Ikke for at farvelægge: Det fungerer overalt, også offline. Fra version 1.3 skal der kun bruges internet til at købe hele bogen eller bekræfte, at du allerede har den.</p>
+  <h3>Er der reklamer eller køb i appen?</h3>
+  <p>Der er ingen reklamer og ingen abonnementer. Du betaler én gang, så er hele bogen din. Fra version 1.3 betaler du i appen, med ét enkelt køb.</p>
+  <h3>Jeg har allerede købt Fruit Book. Skal jeg betale igen?</h3>
+  <p>Nej. Hvis du hentede appen før version 1.3, åbnes hele bogen af sig selv. Sådan er det også, hvis du sletter appen og installerer den igen: Bare brug den samme Apple-konto.</p>
+  <h3>Hvordan åbner jeg den købte bog på en ny enhed?</h3>
+  <p>Installer appen med den samme Apple-konto, så åbnes frugterne af sig selv. Hvis de ikke gør det, skal du trykke på knappen (i) på bogsiden, regne stykket ud og vælge ”Gendan køb”.</p>
+</section>
+<section id="pl" lang="pl" dir="ltr">
+  <h1>Pomoc</h1>
+  <p class="lead">Masz pytanie albo pomysł? Coś nie działa? Napisz do mnie.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">Podaj, proszę, z jakiego urządzenia korzystasz, na przykład iPad lub iPhone Duo.</span></div>
+  <h2>Pytania</h2>
+  <h3>Jak zapisać rysunek w Zdjęciach?</h3>
+  <p>Dotknij przycisku zapisywania w prawym górnym rogu (taca ze strzałką w dół). Najpierw otworzy się ekran „Poproś dorosłego”: rozwiąż dodawanie i wpisz wynik. Za pierwszym razem iOS zapyta, czy Fruit Book może dodawać zdjęcia: wybierz Pozwól.</p>
+  <h3>Aplikacja nie ma dostępu do Zdjęć. Jak to zmienić?</h3>
+  <p>Otwórz Ustawienia › Prywatność i ochrona › Zdjęcia › Fruit Book i zezwól na dodawanie zdjęć.</p>
+  <h3>Jak zacząć stronę od nowa?</h3>
+  <p>Dotknij przycisku kosza u góry i wybierz Wyczyść rysunek.</p>
+  <h3>Gdzie są przechowywane rysunki?</h3>
+  <p>Tylko na Twoim urządzeniu. Każda strona zapisuje się sama, a usunięcie aplikacji usuwa także rysunki.</p>
+  <h3>Czy Fruit Book potrzebuje internetu?</h3>
+  <p>Do kolorowania nie: aplikacja działa wszędzie, także offline. Od wersji 1.3 internet jest potrzebny tylko do zakupu całej książki lub do potwierdzenia, że już ją masz.</p>
+  <h3>Czy są reklamy lub zakupy w aplikacji?</h3>
+  <p>Nie ma reklam ani subskrypcji. Płacisz raz i cała książka jest Twoja. Od wersji 1.3 płaci się w aplikacji, jednym zakupem.</p>
+  <h3>Mam już kupioną aplikację Fruit Book. Czy muszę zapłacić ponownie?</h3>
+  <p>Nie. Jeśli aplikacja była u Ciebie przed wersją 1.3, cała książka otwiera się sama. Tak samo jest po usunięciu i ponownym zainstalowaniu aplikacji: wystarczy użyć tego samego konta Apple.</p>
+  <h3>Jak otworzyć kupioną książkę na nowym urządzeniu?</h3>
+  <p>Zainstaluj aplikację, używając tego samego konta Apple, a owoce otworzą się same. Jeśli się nie otworzą, dotknij przycisku (i) na stronie książki, rozwiąż dodawanie i wybierz „Przywróć zakupy”.</p>
+</section>
+<section id="ru" lang="ru" dir="ltr">
+  <h1>Поддержка</h1>
+  <p class="lead">Есть вопрос или идея? Что-то не работает? Напишите мне.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">Пожалуйста, укажите ваше устройство, например iPad или iPhone Duo.</span></div>
+  <h2>Вопросы</h2>
+  <h3>Как сохранить рисунок в «Фото»?</h3>
+  <p>Коснитесь кнопки сохранения вверху справа (лоток со стрелкой вниз). Сначала откроется экран «Позови взрослого»: решите пример на сложение и введите ответ. В первый раз iOS спросит, можно ли Fruit Book добавлять фото: выберите «Разрешить».</p>
+  <h3>Приложению не разрешён доступ к «Фото». Как это изменить?</h3>
+  <p>Откройте «Настройки» › «Конфиденциальность и безопасность» › «Фото» › Fruit Book и разрешите добавлять фото.</p>
+  <h3>Как начать страницу заново?</h3>
+  <p>Коснитесь корзины вверху и выберите «Очистить рисунок».</p>
+  <h3>Где хранятся рисунки?</h3>
+  <p>Только на вашем устройстве. Каждая страница сохраняется сама, а вместе с приложением удаляются и рисунки.</p>
+  <h3>Нужен ли Fruit Book интернет?</h3>
+  <p>Для раскрашивания — нет: приложение работает где угодно, без интернета. Начиная с версии 1.3 интернет нужен, только чтобы купить всю книгу или подтвердить, что она у вас уже есть.</p>
+  <h3>Есть ли реклама или встроенные покупки?</h3>
+  <p>Рекламы и подписок нет. Вы платите один раз, и вся книга ваша. Начиная с версии 1.3 оплата проходит в приложении, одной покупкой.</p>
+  <h3>Fruit Book у меня уже куплен. Нужно ли платить снова?</h3>
+  <p>Нет. Если вы загрузили приложение до версии 1.3, вся книга откроется сама. Так будет и после удаления и повторной установки: просто используйте тот же Аккаунт Apple.</p>
+  <h3>Как открыть купленную книгу на новом устройстве?</h3>
+  <p>Установите приложение с тем же Аккаунтом Apple, и фрукты откроются сами. Если они не открылись, коснитесь кнопки (i) на странице книги, решите пример на сложение и выберите «Восстановить покупки».</p>
+</section>
+<section id="sv" lang="sv" dir="ltr">
+  <h1>Support</h1>
+  <p class="lead">Har du frågor eller idéer, eller är det något som inte fungerar? Skriv till mig.</p>
+  <div class="card"><a class="mail" href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a><br><span class="meta">Skriv gärna vilken enhet du använder, till exempel iPad eller iPhone Duo.</span></div>
+  <h2>Frågor</h2>
+  <h3>Hur sparar jag en bild i Bilder?</h3>
+  <p>Tryck på spara-knappen uppe till höger, lådan med en nedåtpil. Först öppnas ”Fråga en vuxen”: räkna ut talet och skriv svaret. Första gången frågar iOS om Fruit Book får lägga till bilder: välj Tillåt.</p>
+  <h3>Jag gav inte åtkomst till Bilder. Hur ändrar jag det?</h3>
+  <p>Öppna Inställningar › Integritet och säkerhet › Bilder › Fruit Book och tillåt att appen lägger till bilder.</p>
+  <h3>Hur börjar jag om på en sida?</h3>
+  <p>Tryck på papperskorgen högst upp och välj Rensa bilden.</p>
+  <h3>Var sparas målningarna?</h3>
+  <p>Bara på din enhet. Varje sida sparas av sig själv, och om du raderar appen raderas även målningarna.</p>
+  <h3>Behöver Fruit Book internet?</h3>
+  <p>Inte för att färglägga: det fungerar var som helst, även offline. Från version 1.3 behövs internet bara för att köpa hela boken eller bekräfta att du redan har den.</p>
+  <h3>Finns det reklam eller köp inuti appen?</h3>
+  <p>Det finns ingen reklam och inga prenumerationer. Du betalar en gång, så är hela boken din. Från version 1.3 betalar du i appen, med ett enda köp.</p>
+  <h3>Jag har redan köpt Fruit Book. Måste jag betala igen?</h3>
+  <p>Nej. Om du hämtade appen före version 1.3 öppnas hela boken av sig själv. Så är det även om du raderar appen och installerar den igen: använd bara samma Apple-konto.</p>
+  <h3>Hur öppnar jag den köpta boken på en ny enhet?</h3>
+  <p>Installera appen med samma Apple-konto, så öppnas frukterna av sig själva. Om de inte gör det trycker du på knappen (i) på boksidan, räknar ut talet och väljer ”Återställ köp”.</p>
 </section>
 </main>
 <footer>
@@ -444,7 +605,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
     }
     return "en";
   }
-  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he", "it", "nb", "ko", "zh-hans", "vi", "ro", "zh-hant"]);
+  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he", "it", "nb", "ko", "zh-hans", "vi", "ro", "zh-hant", "da", "pl", "ru", "sv"]);
   var el = id !== "en" && document.getElementById(id);
   if (!el) return;
   history.replaceState(null, "", "#" + id);

@@ -12,6 +12,7 @@
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: "FB Rounded"; src: url("nunito-ext.woff") format("woff"); font-weight: 200 1000; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0300-0303, U+0309, U+0323, U+1EA0-1EF9; }
+@font-face { font-family: "FB Rounded"; src: url("nunito-ext2.woff") format("woff"); font-weight: 200 1000; font-display: swap; unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C, U+0401, U+0410-044F, U+0451; }
 
 :root {
   --paper: #FFFDF6; --card: #FFFFFF; --ink: #222326; --muted: #5A5E55; --line: #ECE6D6;
@@ -34,6 +35,8 @@ a:focus-visible { outline: 3px solid #FF8000; outline-offset: 3px; border-radius
 main { padding-top: 36px; padding-bottom: 24px; }
 section + section { margin-top: 48px; padding-top: 40px; border-top: 2px dashed var(--line); }
 h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; font-weight: 900; }
+/* one long word: it has to fit a small iPhone */
+section:lang(de) h1, section:lang(nb) h1, section:lang(ru) h1 { font-size: min(34px, 7.4vw); }
 h2 { font-size: 22px; line-height: 1.25; margin: 32px 0 6px; font-weight: 800; }
 h3 { font-size: 18px; margin: 22px 0 4px; font-weight: 800; }
 p, ul { margin: 0 0 12px; }
@@ -56,7 +59,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 .langmenu .chev { transition: transform .15s ease-out; }
 .langmenu[open] .chev { transform: rotate(180deg); }
 .langmenu ul { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-end: 0; width: max-content; min-width: 220px; max-width: calc(100vw - 40px);
-  max-height: min(85vh, 760px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
+  max-height: min(85vh, 880px); overflow: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #fff;
   box-shadow: 0 16px 36px rgba(20,30,0,.32), 0 2px 6px rgba(20,30,0,.18); }
 .langmenu ul a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 10px;
   color: #26281F; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; }
@@ -75,20 +78,21 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
       <p class="name"><a href="./">Fruit Book</a></p>
       <p class="tag">A coloring book for little hands</p>
     </div>
-    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#it" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#nb" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#ro" hreflang="ro"><span lang="ro" dir="ltr">Română</span></a></li><li><a href="#vi" hreflang="vi"><span lang="vi" dir="ltr">Tiếng Việt</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="#ko" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="#zh-hans" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li><li><a href="#zh-hant" hreflang="zh-Hant"><span lang="zh-Hant" dir="ltr">繁體中文</span></a></li></ul></details>
+    <details class="langmenu"><summary aria-label="Language: Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg><span>Language</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul aria-label="Language"><li><a href="#da" hreflang="da"><span lang="da" dir="ltr">Dansk</span></a></li><li><a href="#de" hreflang="de"><span lang="de" dir="ltr">Deutsch</span></a></li><li><a href="#en" hreflang="en"><span lang="en" dir="ltr">English</span></a></li><li><a href="#es" hreflang="es"><span lang="es-ES" dir="ltr">Español (España)</span></a></li><li><a href="#es-419" hreflang="es-419"><span lang="es-419" dir="ltr">Español (Latinoamérica)</span></a></li><li><a href="#fr" hreflang="fr"><span lang="fr" dir="ltr">Français</span></a></li><li><a href="#it" hreflang="it"><span lang="it" dir="ltr">Italiano</span></a></li><li><a href="#nl" hreflang="nl"><span lang="nl" dir="ltr">Nederlands</span></a></li><li><a href="#nb" hreflang="nb"><span lang="nb" dir="ltr">Norsk</span></a></li><li><a href="#pl" hreflang="pl"><span lang="pl" dir="ltr">Polski</span></a></li><li><a href="#pt-br" hreflang="pt-BR"><span lang="pt-BR" dir="ltr">Português (Brasil)</span></a></li><li><a href="#ro" hreflang="ro"><span lang="ro" dir="ltr">Română</span></a></li><li><a href="#sv" hreflang="sv"><span lang="sv" dir="ltr">Svenska</span></a></li><li><a href="#vi" hreflang="vi"><span lang="vi" dir="ltr">Tiếng Việt</span></a></li><li><a href="#tr" hreflang="tr"><span lang="tr" dir="ltr">Türkçe</span></a></li><li><a href="#ru" hreflang="ru"><span lang="ru" dir="ltr">Русский</span></a></li><li><a href="#ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#he" hreflang="he"><span lang="he" dir="rtl">עברית</span></a></li><li><a href="#ja" hreflang="ja"><span lang="ja" dir="ltr">日本語</span></a></li><li><a href="#ko" hreflang="ko"><span lang="ko" dir="ltr">한국어</span></a></li><li><a href="#zh-hans" hreflang="zh-Hans"><span lang="zh-Hans" dir="ltr">简体中文</span></a></li><li><a href="#zh-hant" hreflang="zh-Hant"><span lang="zh-Hant" dir="ltr">繁體中文</span></a></li></ul></details>
   </div>
 </header>
 <main>
 <section id="en" lang="en" dir="ltr">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective November 2, 2026</p>
+  <p class="meta">Effective December 22, 2026</p>
   <h2>Summary</h2>
   <p>Fruit Book does not collect, store or share any personal information. Everything a child paints stays on their device.</p>
-  <p>Fruit Book (Meyve Kitabı in Turkish) is made by Burak Acemoglu, an independent developer. This policy covers the app on iPhone, iPad and iPhone Duo and is effective from November 2, 2026.</p>
+  <p>Fruit Book (Meyve Kitabı in Turkish) is made by Burak Acemoglu, an independent developer. This policy covers the app on iPhone, iPad and iPhone Duo and is effective from December 22, 2026.</p>
   <h2>What stays on your device</h2>
   <ul>
     <li><strong>Paintings:</strong> each page your child colors is saved on the device, with a small preview for the book page.</li>
-    <li><strong>Settings:</strong> the app remembers the last tool, color and brush size.</li>
+    <li><strong>Settings:</strong> the app remembers the last tool, color, brush size and other choices made in the app.</li>
+    <li><strong>Purchase:</strong> from version 1.3, the app asks the App Store whether you have bought the app or the whole book, and keeps the answer on the device.</li>
     <li><strong>Backups:</strong> if you use iCloud Backup or back up to a computer, Apple includes these files, as it does for any app. Apple’s privacy policy covers those backups.</li>
   </ul>
   <p>None of this leaves the device, and I cannot see it. Tap Clear to wipe one page, or delete the app to remove all paintings and settings.</p>
@@ -97,12 +101,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>You can change this at any time in Settings › Privacy &amp; Security › Photos.</p>
   <h2>Children’s privacy</h2>
   <p>Fruit Book is made for children aged 5 and under and is listed in the App Store’s Kids category. It collects no personal information from children, in line with children’s privacy laws such as COPPA in the United States and the GDPR in the European Union.</p>
-  <p>The app has no ads, no in-app purchases, no links out of the app and no way to contact other people.</p>
+  <p>The app has no ads, no subscriptions, no links out of the app and no way to contact other people. From version 1.3, a single in-app purchase opens the whole book. An “Ask a grown-up” screen, the parental gate, comes before the purchase page. Earlier versions have no in-app purchases.</p>
   <h2>No third parties</h2>
-  <p>Fruit Book contains no advertising, analytics, tracking or third-party code. It has no accounts or sign-in and does not connect to the internet, so it sends no data to me or anyone else.</p>
+  <p>Fruit Book contains no advertising, analytics, tracking or third-party code. It has no accounts or sign-in. From version 1.3, it connects only to Apple’s App Store: to show the price, to make the purchase and to check whether you have already bought it. Earlier versions do not connect to the internet at all. The app sends no data to me or to anyone other than Apple.</p>
   <p>Its App Store privacy label reads “Data Not Collected”.</p>
   <h2>What Apple may share with me</h2>
-  <p>You buy Fruit Book on the App Store, so Apple handles the payment and download under its own privacy policy. From Apple I receive only sales reports that do not identify you.</p>
+  <p>Apple handles every download and payment, including the in-app purchase, under its own privacy policy. From Apple I receive only sales reports that do not identify you.</p>
   <p>If you have chosen to share analytics with app developers, Apple may send me anonymous crash reports and combined usage statistics. You can turn this off in Settings › Privacy &amp; Security › Analytics &amp; Improvements.</p>
   <h2>Your choices, changes and contact</h2>
   <p>I hold no personal data about you or your child, so there is nothing for me to access, correct or delete. You can remove every painting at any time by deleting the app.</p>
@@ -111,14 +115,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="tr" lang="tr" dir="ltr">
   <h1>Gizlilik Politikası</h1>
-  <p class="meta">2 Kasım 2026’dan itibaren geçerlidir</p>
+  <p class="meta">22 Aralık 2026’dan itibaren geçerlidir</p>
   <h2>Özet</h2>
   <p>Meyve Kitabı (Fruit Book) hiçbir kişisel bilgi toplamaz, saklamaz ya da paylaşmaz. Çocuğunuzun boyadığı her şey cihazınızda kalır.</p>
-  <p>Uygulamayı bağımsız geliştirici Burak Acemoglu yapar. Bu politika iPhone, iPad ve iPhone Duo’daki uygulamayı kapsar ve 2 Kasım 2026’dan itibaren geçerlidir.</p>
+  <p>Uygulamayı bağımsız geliştirici Burak Acemoglu yapar. Bu politika iPhone, iPad ve iPhone Duo’daki uygulamayı kapsar ve 22 Aralık 2026’dan itibaren geçerlidir.</p>
   <h2>Cihazda kalan bilgiler</h2>
   <ul>
     <li><strong>Resimler:</strong> Çocuğunuzun boyadığı her sayfa, kitap sayfasındaki küçük önizlemesiyle birlikte cihaza kaydedilir.</li>
-    <li><strong>Ayarlar:</strong> Uygulama son seçilen aracı, rengi ve fırça kalınlığını hatırlar.</li>
+    <li><strong>Ayarlar:</strong> Uygulama son seçilen aracı, rengi, fırça kalınlığını ve uygulamada yapılan diğer seçimleri hatırlar.</li>
+    <li><strong>Satın alma:</strong> 1.3 sürümünden itibaren uygulama, daha önce satın alıp almadığınızı App Store’dan öğrenir ve cevabı cihazda saklar.</li>
     <li><strong>Yedekler:</strong> iCloud Yedekleme ya da bilgisayara yedekleme kullanıyorsanız Apple bu dosyaları her uygulamada olduğu gibi yedeğe ekler. Yedekler Apple’ın gizlilik politikasına tabidir.</li>
   </ul>
   <p>Bu bilgiler cihazdan çıkmaz ve ben göremem. Bir sayfayı silmek için Temizle’ye dokunun, tüm resimleri ve ayarları silmek için uygulamayı silin.</p>
@@ -127,12 +132,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Bu izni istediğiniz zaman Ayarlar › Gizlilik ve Güvenlik › Fotoğraflar bölümünden değiştirebilirsiniz.</p>
   <h2>Çocukların gizliliği</h2>
   <p>Uygulama 5 yaş ve altındaki çocuklar için yapıldı ve App Store’un Çocuklar kategorisinde yer alır. Çocuklardan hiçbir kişisel bilgi toplamaz; bu, ABD’deki COPPA ve AB’deki GDPR gibi çocukların gizliliğini koruyan yasalarla uyumludur.</p>
-  <p>Uygulamada reklam, uygulama içi satın alma, uygulama dışına bağlantı ya da başkalarıyla iletişim kurma yolu yoktur.</p>
+  <p>Uygulamada reklam, abonelik, uygulama dışına bağlantı ya da başkalarıyla iletişim kurma yolu yoktur. 1.3 sürümünden itibaren kitabın tamamı tek bir uygulama içi satın almayla açılır. Satın alma sayfasından önce “Bir büyüğüne sor” ekranı çıkar. Önceki sürümlerde uygulama içi satın alma yoktur.</p>
   <h2>Üçüncü taraflar</h2>
-  <p>Uygulamada reklam, analiz, takip ya da üçüncü taraf kodu yoktur. Hesap ya da giriş gerektirmez ve internete bağlanmaz; bu yüzden bana ya da başka birine hiçbir veri göndermez.</p>
+  <p>Uygulamada reklam, analiz, takip ya da üçüncü taraf kodu yoktur. Hesap ya da giriş gerektirmez. 1.3 sürümünden itibaren yalnızca Apple’ın App Store’una bağlanır: fiyatı göstermek, satın almayı yapmak ve daha önce satın alıp almadığınızı kontrol etmek için. Önceki sürümler internete hiç bağlanmaz. Uygulama bana ya da Apple dışında birine hiçbir veri göndermez.</p>
   <p>App Store’daki gizlilik etiketinde “Veri Toplanmıyor” yazar.</p>
   <h2>Apple’ın benimle paylaşabileceği bilgiler</h2>
-  <p>Uygulamayı App Store’dan satın aldığınız için ödeme ve indirme işlemlerini Apple kendi gizlilik politikasına göre yürütür. Apple’dan yalnızca sizi tanımlamayan satış raporları alırım.</p>
+  <p>İndirme ve ödeme işlemlerini, uygulama içi satın alma da dahil, Apple kendi gizlilik politikasına göre yürütür. Apple’dan yalnızca sizi tanımlamayan satış raporları alırım.</p>
   <p>Analiz verilerini uygulama geliştiricileriyle paylaşmayı seçtiyseniz Apple bana anonim çökme raporları ve toplu kullanım istatistikleri gönderebilir. Bunu Ayarlar › Gizlilik ve Güvenlik bölümündeki analiz ayarlarından kapatabilirsiniz.</p>
   <h2>Haklarınız, değişiklikler ve iletişim</h2>
   <p>Sizinle ya da çocuğunuzla ilgili hiçbir kişisel veri tutmadığım için erişilecek, düzeltilecek ya da silinecek bir veri de yoktur. Uygulamayı silerek tüm resimleri istediğiniz an silebilirsiniz.</p>
@@ -141,14 +146,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="de" lang="de" dir="ltr">
   <h1>Datenschutzerklärung</h1>
-  <p class="meta">Gültig ab 2. November 2026</p>
+  <p class="meta">Gültig ab 22. Dezember 2026</p>
   <h2>Zusammenfassung</h2>
   <p>Fruit Book erfasst, speichert und teilt keinerlei personenbezogene Daten. Alles, was ein Kind malt, bleibt auf seinem Gerät.</p>
-  <p>Fruit Book (auf Türkisch „Meyve Kitabı“) wird von Burak Acemoglu entwickelt, einem unabhängigen Entwickler. Diese Erklärung gilt für die App auf iPhone, iPad und iPhone Duo und ist ab dem 2. November 2026 gültig.</p>
+  <p>Fruit Book (auf Türkisch „Meyve Kitabı“) wird von Burak Acemoglu entwickelt, einem unabhängigen Entwickler. Diese Erklärung gilt für die App auf iPhone, iPad und iPhone Duo und ist ab dem 22. Dezember 2026 gültig.</p>
   <h2>Was auf Ihrem Gerät bleibt</h2>
   <ul>
     <li><strong>Bilder:</strong> Jede Seite, die Ihr Kind ausmalt, wird auf dem Gerät gespeichert, zusammen mit einer kleinen Vorschau für die Buchseite.</li>
-    <li><strong>Einstellungen:</strong> Die App merkt sich das zuletzt verwendete Werkzeug, die Farbe und die Pinselgröße.</li>
+    <li><strong>Einstellungen:</strong> Die App merkt sich das zuletzt verwendete Werkzeug, die Farbe, die Pinselgröße und was sonst in der App ausgewählt wurde.</li>
+    <li><strong>Kauf:</strong> Ab Version 1.3 fragt die App beim App Store nach, ob Sie die App oder das ganze Buch gekauft haben, und speichert die Antwort auf dem Gerät.</li>
     <li><strong>Backups:</strong> Wenn Sie das iCloud-Backup verwenden oder auf einem Computer sichern, schließt Apple diese Dateien wie bei jeder App ein. Für diese Backups gilt die Datenschutzrichtlinie von Apple.</li>
   </ul>
   <p>Nichts davon verlässt das Gerät, und ich kann es nicht einsehen. Tippen Sie auf „Löschen“, um eine Seite zu leeren, oder löschen Sie die App, um alle Bilder und Einstellungen zu entfernen.</p>
@@ -157,12 +163,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Sie können das jederzeit unter Einstellungen › Datenschutz &amp; Sicherheit › Fotos ändern.</p>
   <h2>Datenschutz für Kinder</h2>
   <p>Fruit Book ist für Kinder bis 5 Jahre gemacht und im App Store in der Kategorie „Kinder“ aufgeführt. Die App erfasst keine personenbezogenen Daten von Kindern, im Einklang mit Kinderdatenschutzgesetzen wie COPPA in den USA und der DSGVO in der Europäischen Union.</p>
-  <p>Die App enthält keine Werbung, keine In-App-Käufe, keine Links aus der App heraus und keine Möglichkeit, mit anderen Menschen in Kontakt zu treten.</p>
+  <p>Die App enthält keine Werbung, keine Abos, keine Links aus der App heraus und keine Möglichkeit, mit anderen Menschen in Kontakt zu treten. Ab Version 1.3 öffnet ein einziger In-App-Kauf das ganze Buch. Vor der Kaufseite erscheint „Frag einen Erwachsenen“, eine Elternabfrage. Frühere Versionen haben keine In-App-Käufe.</p>
   <h2>Keine Drittanbieter</h2>
-  <p>Fruit Book enthält keine Werbung, keine Analysewerkzeuge, kein Tracking und keinen Code von Drittanbietern. Es gibt kein Konto und keine Anmeldung, und die App verbindet sich nicht mit dem Internet. Sie sendet also keine Daten an mich oder an andere.</p>
+  <p>Fruit Book enthält keine Werbung, keine Analysewerkzeuge, kein Tracking und keinen Code von Drittanbietern. Es gibt kein Konto und keine Anmeldung. Ab Version 1.3 verbindet sich die App nur mit dem App Store von Apple: um den Preis anzuzeigen, den Kauf abzuwickeln und zu prüfen, ob Sie schon gekauft haben. Frühere Versionen verbinden sich überhaupt nicht mit dem Internet. Die App sendet keine Daten an mich oder an andere außer Apple.</p>
   <p>Laut ihrem Datenschutzetikett im App Store werden keine Daten erfasst.</p>
   <h2>Was Apple mit mir teilen kann</h2>
-  <p>Sie kaufen Fruit Book im App Store. Zahlung und Download wickelt daher Apple nach seiner eigenen Datenschutzrichtlinie ab. Von Apple erhalte ich nur Verkaufsberichte, die Sie nicht identifizieren.</p>
+  <p>Alle Downloads und Zahlungen, auch den In-App-Kauf, wickelt Apple nach seiner eigenen Datenschutzrichtlinie ab. Von Apple erhalte ich nur Verkaufsberichte, die Sie nicht identifizieren.</p>
   <p>Wenn Sie zugestimmt haben, Analysedaten mit App-Entwicklern zu teilen, kann Apple mir anonyme Absturzberichte und zusammengefasste Nutzungsstatistiken senden. Sie können das unter Einstellungen › Datenschutz &amp; Sicherheit in den Analyse-Einstellungen ausschalten.</p>
   <h2>Ihre Wahlmöglichkeiten, Änderungen und Kontakt</h2>
   <p>Ich speichere keine personenbezogenen Daten über Sie oder Ihr Kind. Es gibt also nichts, worauf ich zugreifen, was ich berichtigen oder was ich löschen könnte. Sie können alle Bilder jederzeit entfernen, indem Sie die App löschen.</p>
@@ -171,14 +177,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="fr" lang="fr" dir="ltr">
   <h1>Politique de confidentialité</h1>
-  <p class="meta">En vigueur depuis le 2 novembre 2026</p>
+  <p class="meta">En vigueur depuis le 22 décembre 2026</p>
   <h2>En bref</h2>
   <p>Fruit Book ne collecte, ne conserve et ne partage aucune donnée personnelle. Tout ce que peint un enfant reste sur son appareil.</p>
-  <p>Fruit Book (Meyve Kitabı en turc) est conçu par Burak Acemoglu, développeur indépendant. Cette politique couvre l’app sur iPhone, iPad et iPhone Duo et s’applique depuis le 2 novembre 2026.</p>
+  <p>Fruit Book (Meyve Kitabı en turc) est conçu par Burak Acemoglu, développeur indépendant. Cette politique couvre l’app sur iPhone, iPad et iPhone Duo et s’applique depuis le 22 décembre 2026.</p>
   <h2>Ce qui reste sur votre appareil</h2>
   <ul>
     <li><strong>Dessins :</strong> chaque page coloriée par votre enfant est enregistrée sur l’appareil, avec un petit aperçu pour la page du livre.</li>
-    <li><strong>Réglages :</strong> l’app se souvient du dernier outil, de la couleur et de la taille du pinceau.</li>
+    <li><strong>Réglages :</strong> l’app se souvient du dernier outil, de la couleur, de la taille du pinceau et des autres choix faits dans l’app.</li>
+    <li><strong>Achat :</strong> à partir de la version 1.3, l’app demande à l’App Store si vous avez acheté l’app ou le livre complet, et garde la réponse sur l’appareil.</li>
     <li><strong>Sauvegardes :</strong> si vous utilisez la sauvegarde iCloud ou sauvegardez sur un ordinateur, Apple y inclut ces fichiers, comme pour toute app. Ces sauvegardes relèvent de la politique de confidentialité d’Apple.</li>
   </ul>
   <p>Rien de tout cela ne quitte l’appareil, et je ne peux pas y accéder. Touchez « Effacer » pour vider une page, ou supprimez l’app pour retirer tous les dessins et réglages.</p>
@@ -187,12 +194,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Vous pouvez modifier ce choix à tout moment dans Réglages › Confidentialité et sécurité › Photos.</p>
   <h2>Confidentialité des enfants</h2>
   <p>Fruit Book est conçu pour les enfants de 5 ans et moins et figure dans la catégorie Enfants de l’App Store. Il ne collecte aucune donnée personnelle auprès des enfants, conformément aux lois sur la protection de la vie privée des enfants comme la COPPA aux États-Unis et le RGPD dans l’Union européenne.</p>
-  <p>L’app ne contient ni publicité, ni achat intégré, ni lien vers l’extérieur, ni moyen de contacter d’autres personnes.</p>
+  <p>L’app ne contient ni publicité, ni abonnement, ni lien vers l’extérieur, ni moyen de contacter d’autres personnes. À partir de la version 1.3, un seul achat intégré ouvre tout le livre. Avant la page d’achat s’affiche l’écran « Demande à un adulte », un contrôle parental. Les versions précédentes n’ont aucun achat intégré.</p>
   <h2>Aucun tiers</h2>
-  <p>Fruit Book ne contient aucune publicité, aucun outil d’analyse, aucun suivi ni aucun code tiers. Il n’y a ni compte ni connexion, et l’app ne se connecte pas à Internet : elle n’envoie donc aucune donnée, ni à moi ni à personne d’autre.</p>
+  <p>Fruit Book ne contient aucune publicité, aucun outil d’analyse, aucun suivi ni aucun code tiers. Il n’y a ni compte ni identification. À partir de la version 1.3, l’app se connecte uniquement à l’App Store d’Apple : pour afficher le prix, effectuer l’achat et vérifier si vous avez déjà acheté le livre. Les versions précédentes ne se connectent pas du tout à Internet. L’app n’envoie aucune donnée, ni à moi ni à personne d’autre qu’Apple.</p>
   <p>Son étiquette de confidentialité sur l’App Store indique qu’aucune donnée n’est collectée.</p>
   <h2>Ce qu’Apple peut me transmettre</h2>
-  <p>Vous achetez Fruit Book sur l’App Store : le paiement et le téléchargement sont donc gérés par Apple, selon sa propre politique de confidentialité. Apple ne me transmet que des rapports de ventes qui ne permettent pas de vous identifier.</p>
+  <p>Apple gère tous les téléchargements et tous les paiements, y compris l’achat intégré, selon sa propre politique de confidentialité. Apple ne me transmet que des rapports de ventes qui ne permettent pas de vous identifier.</p>
   <p>Si vous avez choisi de partager les données d’analyse avec les développeurs, Apple peut m’envoyer des rapports de plantage anonymes et des statistiques d’utilisation agrégées. Vous pouvez désactiver ce partage dans les réglages d’analyse, sous Réglages › Confidentialité et sécurité.</p>
   <h2>Vos choix, modifications et contact</h2>
   <p>Je ne détiens aucune donnée personnelle sur vous ou votre enfant : il n’y a donc rien à consulter, à corriger ou à supprimer. Vous pouvez effacer tous les dessins à tout moment en supprimant l’app.</p>
@@ -201,14 +208,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="es" lang="es-ES" dir="ltr">
   <h1>Política de privacidad</h1>
-  <p class="meta">Vigente desde el 2 de noviembre de 2026</p>
+  <p class="meta">Vigente desde el 22 de diciembre de 2026</p>
   <h2>Resumen</h2>
   <p>Fruit Book no recopila, guarda ni comparte ningún dato personal. Todo lo que pinta un niño se queda en su dispositivo.</p>
-  <p>Fruit Book (Meyve Kitabı en turco) lo desarrolla Burak Acemoglu, desarrollador independiente. Esta política cubre la app en iPhone, iPad y iPhone Duo y está vigente desde el 2 de noviembre de 2026.</p>
+  <p>Fruit Book (Meyve Kitabı en turco) lo desarrolla Burak Acemoglu, desarrollador independiente. Esta política cubre la app en iPhone, iPad y iPhone Duo y está vigente desde el 22 de diciembre de 2026.</p>
   <h2>Lo que se queda en tu dispositivo</h2>
   <ul>
     <li><strong>Dibujos:</strong> cada página que colorea tu peque se guarda en el dispositivo, con una pequeña vista previa para la página del libro.</li>
-    <li><strong>Ajustes:</strong> la app recuerda la última herramienta, el color y el grosor del pincel.</li>
+    <li><strong>Ajustes:</strong> la app recuerda la última herramienta, el color, el grosor del pincel y otras opciones elegidas en la app.</li>
+    <li><strong>Compra:</strong> a partir de la versión 1.3, la app pregunta al App Store si has comprado la app o el libro completo, y guarda la respuesta en el dispositivo.</li>
     <li><strong>Copias de seguridad:</strong> si usas la copia de seguridad de iCloud o haces copias en un ordenador, Apple incluye estos archivos, como con cualquier app. Esas copias se rigen por la política de privacidad de Apple.</li>
   </ul>
   <p>Nada de esto sale del dispositivo y yo no puedo verlo. Toca «Borrar» para vaciar una página o elimina la app para quitar todos los dibujos y ajustes.</p>
@@ -217,12 +225,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Puedes cambiarlo cuando quieras en Ajustes › Privacidad y seguridad › Fotos.</p>
   <h2>Privacidad de los niños</h2>
   <p>Fruit Book está pensado para niños de 5 años o menos y aparece en la categoría Niños del App Store. No recopila ningún dato personal de los niños, de acuerdo con leyes de protección de la privacidad infantil como la COPPA en Estados Unidos y el RGPD en la Unión Europea.</p>
-  <p>La app no tiene anuncios, compras dentro de la app, enlaces que salgan de la app ni forma de contactar con otras personas.</p>
+  <p>La app no tiene anuncios, suscripciones, enlaces que salgan de la app ni forma de contactar con otras personas. A partir de la versión 1.3, una única compra dentro de la app abre el libro completo. Antes de la página de compra aparece la pantalla «Pregunta a un adulto», un control parental. Las versiones anteriores no tienen compras dentro de la app.</p>
   <h2>Sin terceros</h2>
-  <p>Fruit Book no contiene publicidad, análisis, seguimiento ni código de terceros. No tiene cuentas ni inicio de sesión y no se conecta a internet, así que no envía datos ni a mí ni a nadie.</p>
+  <p>Fruit Book no contiene publicidad, análisis, seguimiento ni código de terceros. No tiene cuentas ni inicio de sesión. A partir de la versión 1.3, solo se conecta al App Store de Apple: para mostrar el precio, hacer la compra y comprobar si ya has comprado el libro. Las versiones anteriores no se conectan a internet. La app no envía datos ni a mí ni a nadie que no sea Apple.</p>
   <p>Su etiqueta de privacidad en el App Store indica que no se recopilan datos.</p>
   <h2>Lo que Apple puede compartir conmigo</h2>
-  <p>Compras Fruit Book en el App Store, así que Apple gestiona el pago y la descarga según su propia política de privacidad. De Apple solo recibo informes de ventas que no te identifican.</p>
+  <p>Apple gestiona todas las descargas y todos los pagos, incluida la compra dentro de la app, según su propia política de privacidad. De Apple solo recibo informes de ventas que no te identifican.</p>
   <p>Si has elegido compartir datos de análisis con los desarrolladores, Apple puede enviarme informes de fallos anónimos y estadísticas de uso agregadas. Puedes desactivarlo en los ajustes de análisis, en Ajustes › Privacidad y seguridad.</p>
   <h2>Tus opciones, cambios y contacto</h2>
   <p>No guardo ningún dato personal sobre ti ni sobre tu peque, así que no hay nada a lo que acceder, que corregir o que eliminar. Puedes borrar todos los dibujos en cualquier momento eliminando la app.</p>
@@ -231,14 +239,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="es-419" lang="es-419" dir="ltr">
   <h1>Política de privacidad</h1>
-  <p class="meta">Vigente desde el 2 de noviembre de 2026</p>
+  <p class="meta">Vigente desde el 22 de diciembre de 2026</p>
   <h2>Resumen</h2>
   <p>Fruit Book no recopila, guarda ni comparte ningún dato personal. Todo lo que pinta un niño se queda en su dispositivo.</p>
-  <p>Fruit Book (Meyve Kitabı en turco) lo desarrolla Burak Acemoglu, desarrollador independiente. Esta política cubre la app en iPhone, iPad y iPhone Duo y está vigente desde el 2 de noviembre de 2026.</p>
+  <p>Fruit Book (Meyve Kitabı en turco) lo desarrolla Burak Acemoglu, desarrollador independiente. Esta política cubre la app en iPhone, iPad y iPhone Duo y está vigente desde el 22 de diciembre de 2026.</p>
   <h2>Lo que se queda en tu dispositivo</h2>
   <ul>
     <li><strong>Dibujos:</strong> cada página que colorea tu pequeño se guarda en el dispositivo, con una pequeña vista previa para la página del libro.</li>
-    <li><strong>Configuración:</strong> la app recuerda la última herramienta, el color y el grosor del pincel.</li>
+    <li><strong>Configuración:</strong> la app recuerda la última herramienta, el color, el grosor del pincel y otras opciones elegidas en la app.</li>
+    <li><strong>Compra:</strong> a partir de la versión 1.3, la app le pregunta al App Store si compraste la app o el libro completo, y guarda la respuesta en el dispositivo.</li>
     <li><strong>Respaldos:</strong> si usas el respaldo de iCloud o respaldas en una computadora, Apple incluye estos archivos, como con cualquier app. Esos respaldos se rigen por la política de privacidad de Apple.</li>
   </ul>
   <p>Nada de esto sale del dispositivo y yo no puedo verlo. Toca “Borrar” para vaciar una página o elimina la app para quitar todos los dibujos y la configuración.</p>
@@ -247,12 +256,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Puedes cambiarlo cuando quieras en Configuración › Privacidad y seguridad › Fotos.</p>
   <h2>Privacidad de los niños</h2>
   <p>Fruit Book está pensado para niños de 5 años o menos y aparece en la categoría Niños del App Store. No recopila ningún dato personal de los niños, de acuerdo con leyes de protección de la privacidad infantil como la COPPA en Estados Unidos y el RGPD en la Unión Europea.</p>
-  <p>La app no tiene anuncios, compras dentro de la app, enlaces que salgan de la app ni forma de contactar a otras personas.</p>
+  <p>La app no tiene anuncios, suscripciones, enlaces que salgan de la app ni forma de contactar a otras personas. A partir de la versión 1.3, una sola compra dentro de la app abre el libro completo. Antes de la página de compra aparece la pantalla “Pregúntale a un adulto”, un control parental. Las versiones anteriores no tienen compras dentro de la app.</p>
   <h2>Sin terceros</h2>
-  <p>Fruit Book no contiene publicidad, análisis, rastreo ni código de terceros. No tiene cuentas ni inicio de sesión y no se conecta a internet, así que no envía datos ni a mí ni a nadie.</p>
+  <p>Fruit Book no contiene publicidad, análisis, rastreo ni código de terceros. No tiene cuentas ni inicio de sesión. A partir de la versión 1.3, solo se conecta al App Store de Apple: para mostrar el precio, hacer la compra y verificar si ya compraste el libro. Las versiones anteriores no se conectan a internet. La app no envía datos ni a mí ni a nadie que no sea Apple.</p>
   <p>Su etiqueta de privacidad en el App Store indica que no se recopilan datos.</p>
   <h2>Lo que Apple puede compartir conmigo</h2>
-  <p>Compras Fruit Book en el App Store, así que Apple se encarga del pago y la descarga según su propia política de privacidad. De Apple solo recibo informes de ventas que no te identifican.</p>
+  <p>Apple se encarga de todas las descargas y todos los pagos, incluida la compra dentro de la app, según su propia política de privacidad. De Apple solo recibo informes de ventas que no te identifican.</p>
   <p>Si elegiste compartir datos de análisis con los desarrolladores, Apple puede enviarme informes de fallas anónimos y estadísticas de uso agregadas. Puedes desactivarlo en los ajustes de análisis, en Configuración › Privacidad y seguridad.</p>
   <h2>Tus opciones, cambios y contacto</h2>
   <p>No guardo ningún dato personal sobre ti ni sobre tu pequeño, así que no hay nada a lo que acceder, que corregir o que eliminar. Puedes borrar todos los dibujos en cualquier momento eliminando la app.</p>
@@ -261,14 +270,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="pt-br" lang="pt-BR" dir="ltr">
   <h1>Política de privacidade</h1>
-  <p class="meta">Em vigor desde 2 de novembro de 2026</p>
+  <p class="meta">Em vigor desde 22 de dezembro de 2026</p>
   <h2>Resumo</h2>
   <p>O Fruit Book não coleta, armazena nem compartilha nenhuma informação pessoal. Tudo o que a criança pinta fica no aparelho dela.</p>
-  <p>O Fruit Book (Meyve Kitabı em turco) é feito por Burak Acemoglu, desenvolvedor independente. Esta política abrange o app no iPhone, iPad e iPhone Duo e está em vigor desde 2 de novembro de 2026.</p>
+  <p>O Fruit Book (Meyve Kitabı em turco) é feito por Burak Acemoglu, desenvolvedor independente. Esta política abrange o app no iPhone, iPad e iPhone Duo e está em vigor desde 22 de dezembro de 2026.</p>
   <h2>O que fica no seu aparelho</h2>
   <ul>
     <li><strong>Desenhos:</strong> cada página que a criança colore é salva no aparelho, com uma pequena prévia para a página do livro.</li>
-    <li><strong>Ajustes:</strong> o app lembra a última ferramenta, a cor e o tamanho do pincel.</li>
+    <li><strong>Ajustes:</strong> o app lembra a última ferramenta, a cor, o tamanho do pincel e outras escolhas feitas no app.</li>
+    <li><strong>Compra:</strong> a partir da versão 1.3, o app pergunta à App Store se você comprou o app ou o livro completo e guarda a resposta no dispositivo.</li>
     <li><strong>Backups:</strong> se você usa o Backup do iCloud ou faz backup em um computador, a Apple inclui esses arquivos, como faz com qualquer app. Esses backups seguem a política de privacidade da Apple.</li>
   </ul>
   <p>Nada disso sai do aparelho, e eu não tenho acesso a isso. Toque em “Limpar” para apagar uma página ou apague o app para remover todos os desenhos e ajustes.</p>
@@ -277,12 +287,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Você pode mudar isso a qualquer momento em Ajustes › Privacidade e Segurança › Fotos.</p>
   <h2>Privacidade das crianças</h2>
   <p>O Fruit Book foi feito para crianças de até 5 anos e está na categoria Crianças da App Store. Ele não coleta nenhuma informação pessoal de crianças, de acordo com leis de privacidade infantil como a COPPA, nos Estados Unidos, e o GDPR, na União Europeia.</p>
-  <p>O app não tem anúncios, compras dentro do app, links para fora do app nem forma de contato com outras pessoas.</p>
+  <p>O app não tem anúncios, assinaturas, links para fora do app nem forma de contato com outras pessoas. A partir da versão 1.3, uma única compra dentro do app abre o livro completo. Antes da página de compra aparece a tela “Peça ajuda a um adulto”, o controle dos pais. As versões anteriores não têm compras dentro do app.</p>
   <h2>Sem terceiros</h2>
-  <p>O Fruit Book não contém publicidade, análises, rastreamento nem código de terceiros. Não tem conta nem login e não se conecta à internet, então não envia dados para mim nem para ninguém.</p>
+  <p>O Fruit Book não contém publicidade, análises, rastreamento nem código de terceiros. Não tem conta nem login. A partir da versão 1.3, ele se conecta apenas à App Store da Apple: para mostrar o preço, fazer a compra e verificar se você já comprou o livro. As versões anteriores não se conectam à internet. O app não envia dados para mim nem para ninguém além da Apple.</p>
   <p>O rótulo de privacidade do app na App Store informa que nenhum dado é coletado.</p>
   <h2>O que a Apple pode compartilhar comigo</h2>
-  <p>Você compra o Fruit Book na App Store, então a Apple cuida do pagamento e do download de acordo com a própria política de privacidade. Da Apple recebo apenas relatórios de vendas que não identificam você.</p>
+  <p>A Apple cuida de todos os downloads e pagamentos, inclusive da compra dentro do app, de acordo com a própria política de privacidade. Da Apple recebo apenas relatórios de vendas que não identificam você.</p>
   <p>Se você optou por compartilhar análises com desenvolvedores, a Apple pode me enviar relatórios de falhas anônimos e estatísticas de uso agregadas. Você pode desativar isso nos ajustes de análise, em Ajustes › Privacidade e Segurança.</p>
   <h2>Suas escolhas, mudanças e contato</h2>
   <p>Não guardo nenhum dado pessoal sobre você ou sua criança, então não há nada para acessar, corrigir ou apagar. Você pode remover todos os desenhos a qualquer momento apagando o app.</p>
@@ -291,14 +301,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="ja" lang="ja" dir="ltr">
   <h1>プライバシーポリシー</h1>
-  <p class="meta">2026年11月2日発効</p>
+  <p class="meta">2026年12月22日発効</p>
   <h2>概要</h2>
   <p>Fruit Bookは、個人情報を一切収集、保存、共有しません。お子さまが描いたものはすべて、お使いのデバイスの中だけに残ります。</p>
-  <p>Fruit Book（トルコ語名：Meyve Kitabı）は、個人開発者のBurak Acemogluが制作しています。このポリシーはiPhone、iPad、iPhone Duo向けのAppを対象とし、2026年11月2日から適用されます。</p>
+  <p>Fruit Book（トルコ語名：Meyve Kitabı）は、個人開発者のBurak Acemogluが制作しています。このポリシーはiPhone、iPad、iPhone Duo向けのAppを対象とし、2026年12月22日から適用されます。</p>
   <h2>デバイスに保存されるもの</h2>
   <ul>
     <li><strong>絵：</strong>お子さまがぬった各ページは、本の画面に表示する小さなプレビューとともにデバイスに保存されます。</li>
-    <li><strong>設定：</strong>最後に使った道具、色、ブラシの太さを記憶します。</li>
+    <li><strong>設定：</strong>最後に使った道具、色、ブラシの太さと、App内で選んだそのほかの設定を記憶します。</li>
+    <li><strong>購入：</strong>バージョン1.3以降は、Appまたはすべてのページを購入済みかどうかをApp Storeに確認し、その結果をデバイスに保存します。</li>
     <li><strong>バックアップ：</strong>iCloudバックアップやコンピュータへのバックアップを利用している場合、ほかのAppと同様に、Appleがこれらのファイルをバックアップに含めます。これらのバックアップにはAppleのプライバシーポリシーが適用されます。</li>
   </ul>
   <p>これらの情報がデバイスの外に出ることはなく、開発者が見ることもできません。ページを1枚消すには「消去」をタップし、すべての絵と設定を削除するにはAppを削除してください。</p>
@@ -307,12 +318,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>この設定は、「設定」›「プライバシーとセキュリティ」›「写真」でいつでも変更できます。</p>
   <h2>お子さまのプライバシー</h2>
   <p>Fruit Bookは5歳以下のお子さま向けに作られており、App Storeの「キッズ」カテゴリに掲載されています。米国のCOPPAやEUのGDPRなど、子どものプライバシーを守る法律に沿って、お子さまから個人情報を一切収集しません。</p>
-  <p>Appには、広告、App内課金、App外へのリンク、ほかの人と連絡を取る機能はありません。</p>
+  <p>Appには、広告、サブスクリプション、App外へのリンク、ほかの人と連絡を取る機能はありません。バージョン1.3以降は、1回のApp内課金ですべてのページが開きます。購入画面の前には、保護者の確認のための画面「おうちの人にきいてね」が表示されます。それより前のバージョンにApp内課金はありません。</p>
   <h2>第三者について</h2>
-  <p>Fruit Bookには、広告、解析、トラッキング、第三者のコードは含まれていません。アカウントやサインインはなく、インターネットにも接続しないため、開発者にもほかの誰にもデータを送信しません。</p>
+  <p>Fruit Bookには、広告、解析、トラッキング、第三者のコードは含まれていません。アカウントやサインインもありません。バージョン1.3以降は、価格の表示、購入、購入済みかどうかの確認のために、AppleのApp Storeにだけ接続します。それより前のバージョンは、インターネットに一切接続しません。Appは、開発者にも、Apple以外の誰にもデータを送信しません。</p>
   <p>App Storeのプライバシーラベルでも、データは収集されないと表示されています。</p>
   <h2>Appleから開発者に提供される情報</h2>
-  <p>Fruit BookはApp Storeで購入されるため、支払いとダウンロードはAppleが独自のプライバシーポリシーに基づいて処理します。開発者がAppleから受け取るのは、個人を特定できない売上レポートのみです。</p>
+  <p>ダウンロードと支払いは、App内課金も含めて、すべてAppleが独自のプライバシーポリシーに基づいて処理します。開発者がAppleから受け取るのは、個人を特定できない売上レポートのみです。</p>
   <p>App開発者との解析データの共有をオンにしている場合、Appleから匿名のクラッシュレポートや集計された利用統計が届くことがあります。これは「設定」›「プライバシーとセキュリティ」の解析の設定でオフにできます。</p>
   <h2>選択肢、変更、お問い合わせ</h2>
   <p>あなたやお子さまに関する個人データを一切保持していないため、開示、訂正、削除の対象となるデータもありません。Appを削除すれば、いつでもすべての絵を消すことができます。</p>
@@ -321,14 +332,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="nl" lang="nl" dir="ltr">
   <h1>Privacybeleid</h1>
-  <p class="meta">Geldig vanaf 2 november 2026</p>
+  <p class="meta">Geldig vanaf 22 december 2026</p>
   <h2>Samenvatting</h2>
   <p>Fruit Book verzamelt, bewaart of deelt geen enkele persoonsgegevens. Alles wat een kind tekent, blijft op zijn of haar apparaat.</p>
-  <p>Fruit Book (in het Turks Meyve Kitabı) wordt gemaakt door Burak Acemoglu, een onafhankelijke ontwikkelaar. Dit beleid geldt voor de app op iPhone, iPad en iPhone Duo en is van kracht vanaf 2 november 2026.</p>
+  <p>Fruit Book (in het Turks Meyve Kitabı) wordt gemaakt door Burak Acemoglu, een onafhankelijke ontwikkelaar. Dit beleid geldt voor de app op iPhone, iPad en iPhone Duo en is van kracht vanaf 22 december 2026.</p>
   <h2>Wat op je apparaat blijft</h2>
   <ul>
     <li><strong>Tekeningen:</strong> elke pagina die je kind inkleurt, wordt op het apparaat bewaard, met een kleine voorvertoning voor de boekpagina.</li>
-    <li><strong>Instellingen:</strong> de app onthoudt het laatst gebruikte gereedschap, de kleur en de penseeldikte.</li>
+    <li><strong>Instellingen:</strong> de app onthoudt het laatst gebruikte gereedschap, de kleur, de penseeldikte en andere keuzes die in de app zijn gemaakt.</li>
+    <li><strong>Aankoop:</strong> vanaf versie 1.3 vraagt de app aan de App Store of je de app of het hele boek hebt gekocht, en bewaart het antwoord op het apparaat.</li>
     <li><strong>Reservekopieën:</strong> als je iCloud-reservekopie gebruikt of een reservekopie op een computer maakt, neemt Apple deze bestanden mee, net als bij elke andere app. Op die reservekopieën is het privacybeleid van Apple van toepassing.</li>
   </ul>
   <p>Niets hiervan verlaat het apparaat, en ik kan het niet zien. Tik op ‘Wissen’ om één pagina leeg te maken, of verwijder de app om alle tekeningen en instellingen te verwijderen.</p>
@@ -337,12 +349,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Je kunt dit altijd wijzigen in Instellingen › Privacy en beveiliging › Foto’s.</p>
   <h2>Privacy van kinderen</h2>
   <p>Fruit Book is gemaakt voor kinderen van 5 jaar en jonger en staat in de categorie Kinderen van de App Store. De app verzamelt geen persoonsgegevens van kinderen, in overeenstemming met wetten voor de privacy van kinderen zoals COPPA in de Verenigde Staten en de AVG in de Europese Unie.</p>
-  <p>De app heeft geen advertenties, geen in-app-aankopen, geen links naar buiten de app en geen manier om contact te leggen met anderen.</p>
+  <p>De app heeft geen advertenties, geen abonnementen, geen links naar buiten de app en geen manier om contact te leggen met anderen. Vanaf versie 1.3 opent één in-app-aankoop het hele boek. Vóór de aankooppagina verschijnt het scherm ‘Vraag het aan een volwassene’, een oudercontrole. Eerdere versies hebben geen in-app-aankopen.</p>
   <h2>Geen derde partijen</h2>
-  <p>Fruit Book bevat geen advertenties, analyse, tracking of code van derden. Er is geen account of inlog, en de app maakt geen verbinding met internet. Hij stuurt dus geen gegevens naar mij of naar iemand anders.</p>
+  <p>Fruit Book bevat geen advertenties, analyse, tracking of code van derden. Er is geen account of inlog. Vanaf versie 1.3 maakt de app alleen verbinding met de App Store van Apple: om de prijs te tonen, de aankoop te doen en te controleren of je het boek al hebt gekocht. Eerdere versies maken helemaal geen verbinding met internet. De app stuurt geen gegevens naar mij of naar iemand anders dan Apple.</p>
   <p>Het privacylabel van de app in de App Store vermeldt dat er geen gegevens worden verzameld.</p>
   <h2>Wat Apple met mij kan delen</h2>
-  <p>Je koopt Fruit Book in de App Store, dus Apple regelt de betaling en de download volgens zijn eigen privacybeleid. Van Apple ontvang ik alleen verkooprapporten waaruit niet blijkt wie je bent.</p>
+  <p>Apple regelt alle downloads en betalingen, ook de in-app-aankoop, volgens zijn eigen privacybeleid. Van Apple ontvang ik alleen verkooprapporten waaruit niet blijkt wie je bent.</p>
   <p>Als je ervoor hebt gekozen analysegegevens met app-ontwikkelaars te delen, kan Apple mij anonieme crashrapporten en samengevoegde gebruiksstatistieken sturen. Je kunt dit uitzetten bij de analyse-instellingen in Instellingen › Privacy en beveiliging.</p>
   <h2>Jouw keuzes, wijzigingen en contact</h2>
   <p>Ik bewaar geen persoonsgegevens over jou of je kind, dus er valt niets in te zien, te corrigeren of te verwijderen. Je kunt alle tekeningen op elk moment verwijderen door de app te verwijderen.</p>
@@ -351,14 +363,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="ar" lang="ar" dir="rtl">
   <h1>سياسة الخصوصية</h1>
-  <p class="meta">سارية اعتبارًا من 2 نوفمبر 2026</p>
+  <p class="meta">سارية اعتبارًا من 22 ديسمبر 2026</p>
   <h2>ملخص</h2>
   <p>لا يجمع Fruit Book أي معلومات شخصية ولا يخزنها ولا يشاركها. كل ما يلوّنه الطفل يبقى على جهازه.</p>
-  <p>يطوّر Fruit Book (واسمه بالتركية Meyve Kitabı) المطوّر المستقل Burak Acemoglu. تشمل هذه السياسة التطبيق على iPhone وiPad وiPhone Duo، وهي سارية اعتبارًا من 2 نوفمبر 2026.</p>
+  <p>يطوّر Fruit Book (واسمه بالتركية Meyve Kitabı) المطوّر المستقل Burak Acemoglu. تشمل هذه السياسة التطبيق على iPhone وiPad وiPhone Duo، وهي سارية اعتبارًا من 22 ديسمبر 2026.</p>
   <h2>ما يبقى على جهازك</h2>
   <ul>
     <li><strong>الرسومات:</strong> تُحفظ كل صفحة يلوّنها طفلك على الجهاز، مع معاينة صغيرة لصفحة الكتاب.</li>
-    <li><strong>الإعدادات:</strong> يتذكر التطبيق آخر أداة ولون وحجم فرشاة.</li>
+    <li><strong>الإعدادات:</strong> يتذكر التطبيق آخر أداة ولون وحجم فرشاة، والخيارات الأخرى المحددة داخل التطبيق.</li>
+    <li><strong>الشراء:</strong> اعتبارًا من الإصدار 1.3، يسأل التطبيق App Store عمّا إذا كنت قد اشتريت التطبيق أو الكتاب كاملًا، ويحتفظ بالإجابة على الجهاز.</li>
     <li><strong>النسخ الاحتياطية:</strong> إذا كنت تستخدم النسخ الاحتياطي على iCloud أو تنسخ احتياطيًا على كمبيوتر، تُدرج Apple هذه الملفات كما تفعل مع أي تطبيق. وتخضع هذه النسخ لسياسة خصوصية Apple.</li>
   </ul>
   <p>لا يغادر أي من ذلك الجهاز، ولا يمكنني الاطلاع عليه. المس «مسح» لتفريغ صفحة واحدة، أو احذف التطبيق لإزالة جميع الرسومات والإعدادات.</p>
@@ -367,12 +380,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>يمكنك تغيير ذلك في أي وقت من الإعدادات › الخصوصية والأمن › الصور.</p>
   <h2>خصوصية الأطفال</h2>
   <p>صُمم Fruit Book للأطفال حتى سن 5 سنوات، وهو مدرج ضمن فئة الأطفال في App Store. ولا يجمع أي معلومات شخصية من الأطفال، بما يتوافق مع قوانين حماية خصوصية الأطفال مثل قانون COPPA في الولايات المتحدة واللائحة العامة لحماية البيانات (GDPR) في الاتحاد الأوروبي.</p>
-  <p>لا يحتوي التطبيق على إعلانات أو عمليات شراء داخل التطبيق أو روابط إلى خارجه، ولا يتيح التواصل مع الآخرين.</p>
+  <p>لا يحتوي التطبيق على إعلانات أو اشتراكات أو روابط إلى خارجه، ولا يتيح التواصل مع الآخرين. واعتبارًا من الإصدار 1.3، تفتح عملية شراء واحدة داخل التطبيق الكتاب كله. وقبل صفحة الشراء تظهر شاشة «اسأل شخصًا كبيرًا» وفيها سؤال للكبار. أما الإصدارات السابقة فلا تتضمن عمليات شراء داخل التطبيق.</p>
   <h2>لا أطراف ثالثة</h2>
-  <p>لا يحتوي Fruit Book على إعلانات أو أدوات تحليل أو تتبع أو أي شيفرة من أطراف ثالثة. لا يتطلب حسابًا أو تسجيل دخول، ولا يتصل بالإنترنت، لذا لا يرسل أي بيانات إليّ أو إلى أي شخص آخر.</p>
+  <p>لا يحتوي Fruit Book على إعلانات أو أدوات تحليل أو تتبع أو أي شيفرة من أطراف ثالثة. ولا يتطلب حسابًا أو تسجيل دخول. واعتبارًا من الإصدار 1.3، لا يتصل إلا بمتجر App Store من Apple: لعرض السعر وإتمام الشراء والتحقق مما إذا كنت قد اشتريت الكتاب من قبل. أما الإصدارات السابقة فلا تتصل بالإنترنت إطلاقًا. ولا يرسل التطبيق أي بيانات إليّ أو إلى أي جهة أخرى غير Apple.</p>
   <p>وتوضح بطاقة الخصوصية الخاصة به في App Store أنه لا يتم جمع أي بيانات.</p>
   <h2>ما قد تشاركه Apple معي</h2>
-  <p>تشتري Fruit Book من App Store، لذا تتولى Apple الدفع والتنزيل وفق سياسة الخصوصية الخاصة بها. ولا أتلقى من Apple سوى تقارير مبيعات لا تكشف هويتك.</p>
+  <p>تتولى Apple جميع عمليات التنزيل والدفع، بما فيها الشراء داخل التطبيق، وفق سياسة الخصوصية الخاصة بها. ولا أتلقى من Apple سوى تقارير مبيعات لا تكشف هويتك.</p>
   <p>إذا اخترت مشاركة التحليلات مع مطوري التطبيقات، فقد ترسل لي Apple تقارير أعطال مجهولة الهوية وإحصاءات استخدام مجمّعة. يمكنك إيقاف ذلك من إعدادات التحليلات ضمن الإعدادات › الخصوصية والأمن.</p>
   <h2>خياراتك والتغييرات والتواصل</h2>
   <p>لا أحتفظ بأي بيانات شخصية عنك أو عن طفلك، لذا لا يوجد ما يمكن الاطلاع عليه أو تصحيحه أو حذفه. ويمكنك إزالة جميع الرسومات في أي وقت بحذف التطبيق.</p>
@@ -381,14 +394,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="he" lang="he" dir="rtl">
   <h1>מדיניות פרטיות</h1>
-  <p class="meta">בתוקף מ־2 בנובמבר 2026</p>
+  <p class="meta">בתוקף מ־22 בדצמבר 2026</p>
   <h2>בקצרה</h2>
   <p>Fruit Book לא אוסף, לא שומר ולא משתף שום מידע אישי. כל מה שהילד או הילדה צובעים נשאר במכשיר שלהם.</p>
-  <p>את Fruit Book (בטורקית: Meyve Kitabı) מפתח Burak Acemoglu, מפתח עצמאי. מדיניות זו חלה על היישום ב־iPhone, ב־iPad וב־iPhone Duo ונכנסה לתוקף ב־2 בנובמבר 2026.</p>
+  <p>את Fruit Book (בטורקית: Meyve Kitabı) מפתח Burak Acemoglu, מפתח עצמאי. מדיניות זו חלה על היישום ב־iPhone, ב־iPad וב־iPhone Duo ונכנסה לתוקף ב־22 בדצמבר 2026.</p>
   <h2>מה נשאר במכשיר שלכם</h2>
   <ul>
     <li><strong>ציורים:</strong> כל עמוד שהילדים צובעים נשמר במכשיר, יחד עם תצוגה מקדימה קטנה לעמוד הספר.</li>
-    <li><strong>הגדרות:</strong> היישום זוכר את הכלי, הצבע ועובי המכחול האחרונים.</li>
+    <li><strong>הגדרות:</strong> היישום זוכר את הכלי, הצבע ועובי המכחול האחרונים וגם בחירות אחרות שנעשו ביישום.</li>
+    <li><strong>רכישה:</strong> החל מגרסה 1.3 היישום בודק מול ה־App Store אם רכשתם את היישום או את הספר המלא, ושומר את התשובה במכשיר.</li>
     <li><strong>גיבויים:</strong> אם אתם משתמשים בגיבוי iCloud או מגבים למחשב, Apple כוללת את הקבצים האלה כמו בכל יישום. על הגיבויים האלה חלה מדיניות הפרטיות של Apple.</li>
   </ul>
   <p>שום דבר מזה לא יוצא מהמכשיר, ואני לא יכול לראות אותו. כדי לרוקן עמוד אחד נוגעים ב״ניקוי״, וכדי להסיר את כל הציורים וההגדרות מוחקים את היישום.</p>
@@ -397,12 +411,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>אפשר לשנות זאת בכל עת בהגדרות › פרטיות ואבטחה › תמונות.</p>
   <h2>פרטיות ילדים</h2>
   <p>Fruit Book נועד לילדים עד גיל 5 ומופיע בקטגוריית הילדים של App Store. הוא לא אוסף שום מידע אישי מילדים, בהתאם לחוקים להגנה על פרטיות ילדים כמו COPPA בארצות הברית ו־GDPR באיחוד האירופי.</p>
-  <p>ביישום אין פרסומות, אין רכישות בתוך היישום, אין קישורים אל מחוץ ליישום ואין דרך ליצור קשר עם אנשים אחרים.</p>
+  <p>ביישום אין פרסומות, אין מינויים, אין קישורים אל מחוץ ליישום ואין דרך ליצור קשר עם אנשים אחרים. החל מגרסה 1.3, רכישה אחת בתוך היישום פותחת את כל הספר. לפני עמוד הרכישה מופיע המסך ״מבקשים עזרה ממבוגר״ עם שאלה להורים. בגרסאות קודמות אין רכישות בתוך היישום.</p>
   <h2>בלי צדדים שלישיים</h2>
-  <p>Fruit Book לא כולל פרסום, ניתוח נתונים, מעקב או קוד של צד שלישי. אין בו חשבון או התחברות, והוא לא מתחבר לאינטרנט, ולכן הוא לא שולח נתונים אליי או לאף אחד אחר.</p>
+  <p>Fruit Book לא כולל פרסום, ניתוח נתונים, מעקב או קוד של צד שלישי. אין בו חשבון או התחברות. החל מגרסה 1.3 הוא מתחבר רק ל־App Store של Apple: כדי להציג את המחיר, לבצע את הרכישה ולבדוק אם כבר רכשתם את הספר. גרסאות קודמות לא מתחברות לאינטרנט בכלל. היישום לא שולח נתונים אליי או לאף אחד אחר מלבד Apple.</p>
   <p>תווית הפרטיות שלו ב־App Store מציינת שלא נאספים נתונים.</p>
   <h2>מה Apple עשויה לשתף איתי</h2>
-  <p>את Fruit Book קונים ב־App Store, ולכן Apple מטפלת בתשלום ובהורדה לפי מדיניות הפרטיות שלה. מ־Apple אני מקבל רק דוחות מכירות שלא מזהים אתכם.</p>
+  <p>Apple מטפלת בכל ההורדות ובכל התשלומים, כולל הרכישה בתוך היישום, לפי מדיניות הפרטיות שלה. מ־Apple אני מקבל רק דוחות מכירות שלא מזהים אתכם.</p>
   <p>אם בחרתם לשתף נתוני ניתוח עם מפתחי יישומים, Apple עשויה לשלוח לי דוחות קריסה אנונימיים וסטטיסטיקות שימוש מצטברות. אפשר לכבות זאת בהגדרות הניתוח שבהגדרות › פרטיות ואבטחה.</p>
   <h2>הבחירות שלכם, שינויים ויצירת קשר</h2>
   <p>אני לא שומר שום מידע אישי עליכם או על ילדיכם, ולכן אין מידע לעיין בו, לתקן או למחוק. אפשר להסיר את כל הציורים בכל עת על ידי מחיקת היישום.</p>
@@ -411,14 +425,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="it" lang="it" dir="ltr">
   <h1>Informativa sulla privacy</h1>
-  <p class="meta">In vigore dal 2 novembre 2026</p>
+  <p class="meta">In vigore dal 22 dicembre 2026</p>
   <h2>In sintesi</h2>
   <p>Fruit Book non raccoglie, conserva né condivide alcuna informazione personale. Tutto ciò che un bambino colora resta sul suo dispositivo.</p>
-  <p>L’app Fruit Book (in turco «Meyve Kitabı») è realizzata da Burak Acemoglu, sviluppatore indipendente. Questa informativa riguarda l’app su iPhone, iPad e iPhone Duo ed è in vigore dal 2 novembre 2026.</p>
+  <p>L’app Fruit Book (in turco «Meyve Kitabı») è realizzata da Burak Acemoglu, sviluppatore indipendente. Questa informativa riguarda l’app su iPhone, iPad e iPhone Duo ed è in vigore dal 22 dicembre 2026.</p>
   <h2>Cosa resta sul tuo dispositivo</h2>
   <ul>
     <li><strong>Disegni:</strong> ogni pagina che il tuo bambino colora viene salvata sul dispositivo, insieme a una piccola anteprima per la pagina del libro.</li>
-    <li><strong>Impostazioni:</strong> l’app ricorda l’ultimo strumento, il colore e la misura del pennello usati.</li>
+    <li><strong>Impostazioni:</strong> l’app ricorda l’ultimo strumento, il colore, la misura del pennello e le altre scelte fatte nell’app.</li>
+    <li><strong>Acquisto:</strong> dalla versione 1.3 l’app chiede all’App Store se hai acquistato l’app o il libro completo e conserva la risposta sul dispositivo.</li>
     <li><strong>Backup:</strong> se usi il backup di iCloud o fai il backup su un computer, Apple include questi file, come per qualsiasi app. Questi backup sono regolati dall’informativa sulla privacy di Apple.</li>
   </ul>
   <p>Nulla di tutto ciò lascia il dispositivo, e io non posso vederlo. Tocca Cancella per svuotare una pagina, oppure elimina l’app per rimuovere tutti i disegni e le impostazioni.</p>
@@ -427,12 +442,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Puoi cambiare questa scelta in qualsiasi momento in Impostazioni › Privacy e sicurezza › Foto.</p>
   <h2>Privacy dei bambini</h2>
   <p>Fruit Book è pensata per bambini fino a 5 anni ed è presente nella categoria Bambini dell’App Store. Non raccoglie alcuna informazione personale dai bambini, in linea con le leggi sulla privacy dei minori come il COPPA negli Stati Uniti e il GDPR nell’Unione europea.</p>
-  <p>L’app non ha pubblicità, acquisti in-app, link verso l’esterno né modi per contattare altre persone.</p>
+  <p>L’app non ha pubblicità, abbonamenti, link verso l’esterno né modi per contattare altre persone. Dalla versione 1.3, un unico acquisto in-app apre tutto il libro. Prima della pagina di acquisto compare la schermata «Chiedi a un adulto», un controllo per i genitori. Le versioni precedenti non hanno acquisti in-app.</p>
   <h2>Nessuna terza parte</h2>
-  <p>Fruit Book non contiene pubblicità, strumenti di analisi, tracciamento né codice di terze parti. Non ha account né accesso e non si connette a internet, quindi non invia dati né a me né a nessun altro.</p>
+  <p>Fruit Book non contiene pubblicità, strumenti di analisi, tracciamento né codice di terze parti. Non ha account né accesso. Dalla versione 1.3 si connette solo all’App Store di Apple: per mostrare il prezzo, effettuare l’acquisto e verificare se hai già acquistato il libro. Le versioni precedenti non si connettono affatto a internet. L’app non invia dati né a me né a nessun altro, tranne Apple.</p>
   <p>Anche la sua etichetta sulla privacy nell’App Store indica che non vengono raccolti dati.</p>
   <h2>Cosa può condividere Apple con me</h2>
-  <p>Fruit Book si acquista sull’App Store, quindi pagamento e download sono gestiti da Apple secondo la sua informativa sulla privacy. Da Apple ricevo solo report di vendita che non ti identificano.</p>
+  <p>Tutti i download e i pagamenti, compreso l’acquisto in-app, sono gestiti da Apple secondo la sua informativa sulla privacy. Da Apple ricevo solo report di vendita che non ti identificano.</p>
   <p>Se hai scelto di condividere i dati di analisi con gli sviluppatori di app, Apple può inviarmi report anonimi sugli arresti anomali e statistiche di utilizzo aggregate. Puoi disattivare questa opzione in Impostazioni › Privacy e sicurezza › Analisi e miglioramenti.</p>
   <h2>Le tue scelte, modifiche e contatti</h2>
   <p>Non conservo alcun dato personale su di te o sul tuo bambino, quindi non c’è nulla a cui accedere, da correggere o da cancellare. Puoi eliminare tutti i disegni in qualsiasi momento eliminando l’app.</p>
@@ -441,14 +456,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="nb" lang="nb" dir="ltr">
   <h1>Personvernerklæring</h1>
-  <p class="meta">Gjelder fra 2. november 2026</p>
+  <p class="meta">Gjelder fra 22. desember 2026</p>
   <h2>Sammendrag</h2>
   <p>Fruit Book samler ikke inn, lagrer eller deler noen personopplysninger. Alt et barn tegner, blir værende på enheten.</p>
-  <p>Fruit Book (på tyrkisk «Meyve Kitabı») er laget av Burak Acemoglu, en uavhengig utvikler. Denne erklæringen gjelder appen på iPhone, iPad og iPhone Duo og gjelder fra 2. november 2026.</p>
+  <p>Fruit Book (på tyrkisk «Meyve Kitabı») er laget av Burak Acemoglu, en uavhengig utvikler. Denne erklæringen gjelder appen på iPhone, iPad og iPhone Duo og gjelder fra 22. desember 2026.</p>
   <h2>Dette blir værende på enheten din</h2>
   <ul>
     <li><strong>Tegninger:</strong> hver side barnet ditt fargelegger, lagres på enheten sammen med en liten forhåndsvisning til boksiden.</li>
-    <li><strong>Innstillinger:</strong> appen husker sist brukte verktøy, farge og penselstørrelse.</li>
+    <li><strong>Innstillinger:</strong> appen husker sist brukte verktøy, farge, penselstørrelse og andre valg som er gjort i appen.</li>
+    <li><strong>Kjøp:</strong> fra versjon 1.3 spør appen App Store om du har kjøpt appen eller hele boken, og lagrer svaret på enheten.</li>
     <li><strong>Sikkerhetskopier:</strong> hvis du bruker iCloud-sikkerhetskopi eller sikkerhetskopierer til en datamaskin, tar Apple med disse filene, slik som for alle apper. Apples personvernerklæring gjelder for disse sikkerhetskopiene.</li>
   </ul>
   <p>Ingenting av dette forlater enheten, og jeg kan ikke se det. Trykk på «Slett alt» for å tømme en side, eller slett appen for å fjerne alle tegninger og innstillinger.</p>
@@ -457,12 +473,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Du kan endre dette når som helst under Innstillinger › Personvern og sikkerhet › Bilder.</p>
   <h2>Barns personvern</h2>
   <p>Fruit Book er laget for barn opptil 5 år og ligger i Barn-kategorien i App Store. Appen samler ikke inn personopplysninger fra barn, i tråd med personvernlover for barn som COPPA i USA og personvernforordningen (GDPR) i EU og EØS.</p>
-  <p>Appen har ingen reklame, ingen kjøp i appen, ingen lenker ut av appen og ingen måte å kontakte andre på.</p>
+  <p>Appen har ingen reklame, ingen abonnementer, ingen lenker ut av appen og ingen måte å kontakte andre på. Fra versjon 1.3 åpner ett enkelt kjøp i appen hele boken. Før kjøpssiden vises skjermen «Spør en voksen», en foreldresperre. Tidligere versjoner har ingen kjøp i appen.</p>
   <h2>Ingen tredjeparter</h2>
-  <p>Fruit Book inneholder ingen reklame, analyse, sporing eller kode fra tredjeparter. Den har ingen konto eller pålogging og kobler seg ikke til internett, så den sender ingen data til meg eller andre.</p>
+  <p>Fruit Book inneholder ingen reklame, analyse, sporing eller kode fra tredjeparter. Den har ingen konto eller pålogging. Fra versjon 1.3 kobler den seg bare til Apples App Store: for å vise prisen, gjennomføre kjøpet og kontrollere om du allerede har kjøpt boken. Tidligere versjoner kobler seg ikke til internett i det hele tatt. Appen sender ingen data til meg eller til andre enn Apple.</p>
   <p>Personvernetiketten i App Store viser også at ingen data samles inn.</p>
   <h2>Hva Apple kan dele med meg</h2>
-  <p>Du kjøper Fruit Book i App Store, så Apple håndterer betaling og nedlasting etter sin egen personvernerklæring. Fra Apple får jeg bare salgsrapporter som ikke identifiserer deg.</p>
+  <p>Apple håndterer alle nedlastinger og betalinger, også kjøpet i appen, etter sin egen personvernerklæring. Fra Apple får jeg bare salgsrapporter som ikke identifiserer deg.</p>
   <p>Hvis du har valgt å dele analysedata med apputviklere, kan Apple sende meg anonyme krasjrapporter og samlet bruksstatistikk. Du kan slå dette av under Innstillinger › Personvern og sikkerhet › Analyse og forbedringer.</p>
   <h2>Dine valg, endringer og kontakt</h2>
   <p>Jeg har ingen personopplysninger om deg eller barnet ditt, så det finnes ingenting jeg kan gi innsyn i, rette eller slette. Du kan fjerne alle tegninger når som helst ved å slette appen.</p>
@@ -471,14 +487,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="ko" lang="ko" dir="ltr">
   <h1>개인정보 처리방침</h1>
-  <p class="meta">시행일: 2026년 11월 2일</p>
+  <p class="meta">시행일: 2026년 12월 22일</p>
   <h2>요약</h2>
   <p>Fruit Book은 어떤 개인정보도 수집, 저장, 공유하지 않습니다. 아이가 칠한 그림은 모두 기기 안에만 남습니다.</p>
-  <p>Fruit Book(터키어 이름: Meyve Kitabı)은 개인 개발자 Burak Acemoglu가 만들었습니다. 이 방침은 iPhone, iPad, iPhone Duo용 앱에 적용되며 2026년 11월 2일부터 시행됩니다.</p>
+  <p>Fruit Book(터키어 이름: Meyve Kitabı)은 개인 개발자 Burak Acemoglu가 만들었습니다. 이 방침은 iPhone, iPad, iPhone Duo용 앱에 적용되며 2026년 12월 22일부터 시행됩니다.</p>
   <h2>기기에 보관되는 정보</h2>
   <ul>
     <li><strong>그림:</strong> 아이가 색칠한 각 페이지는 책 화면에 보여 줄 작은 미리보기와 함께 기기에 저장됩니다.</li>
-    <li><strong>설정:</strong> 마지막으로 사용한 도구, 색, 붓 굵기를 기억합니다.</li>
+    <li><strong>설정:</strong> 마지막으로 사용한 도구, 색, 붓 굵기와 앱에서 선택한 그 밖의 설정을 기억합니다.</li>
+    <li><strong>구입:</strong> 버전 1.3부터는 앱이나 책 전체를 구입했는지 App Store에 확인하고 그 결과를 기기에 저장합니다.</li>
     <li><strong>백업:</strong> iCloud 백업이나 컴퓨터 백업을 사용하는 경우, 다른 앱과 마찬가지로 Apple이 이 파일들을 백업에 포함합니다. 이 백업에는 Apple의 개인정보 처리방침이 적용됩니다.</li>
   </ul>
   <p>이 정보는 기기 밖으로 나가지 않으며, 저도 볼 수 없습니다. 한 페이지를 지우려면 ‘모두 지우기’를 탭하고, 모든 그림과 설정을 삭제하려면 앱을 삭제하세요.</p>
@@ -487,12 +504,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>이 설정은 언제든지 설정 › 개인정보 보호 및 보안 › 사진에서 변경할 수 있습니다.</p>
   <h2>아동 개인정보 보호</h2>
   <p>Fruit Book은 5세 이하 어린이를 위해 만든 앱으로, App Store의 ‘어린이’ 카테고리에 등록되어 있습니다. 미국의 COPPA, 유럽 연합의 GDPR 등 아동 개인정보 보호 법률에 따라 아이에게서 어떤 개인정보도 수집하지 않습니다.</p>
-  <p>앱에는 광고, 앱 내 구입, 앱 외부로 연결되는 링크, 다른 사람과 연락하는 기능이 없습니다.</p>
+  <p>앱에는 광고, 구독, 앱 외부로 연결되는 링크, 다른 사람과 연락하는 기능이 없습니다. 버전 1.3부터는 앱 내 구입 한 번으로 책 전체가 열립니다. 구입 화면이 나오기 전에 보호자 확인을 위한 ‘어른에게 물어보세요’ 화면이 먼저 나타납니다. 이전 버전에는 앱 내 구입이 없습니다.</p>
   <h2>제3자 없음</h2>
-  <p>Fruit Book에는 광고, 분석, 추적 도구나 제3자 코드가 없습니다. 계정이나 로그인이 없고 인터넷에 연결하지 않으므로 저를 포함해 누구에게도 데이터를 보내지 않습니다.</p>
+  <p>Fruit Book에는 광고, 분석, 추적 도구나 제3자 코드가 없습니다. 계정이나 로그인도 없습니다. 버전 1.3부터는 가격을 표시하고, 구입을 진행하고, 이미 구입했는지 확인하기 위해 Apple의 App Store에만 연결합니다. 이전 버전은 인터넷에 전혀 연결하지 않습니다. 앱은 저를 포함해 Apple 외에는 누구에게도 데이터를 보내지 않습니다.</p>
   <p>App Store의 개인정보 보호 레이블에도 데이터를 수집하지 않는다고 표시되어 있습니다.</p>
   <h2>Apple이 저와 공유할 수 있는 정보</h2>
-  <p>Fruit Book은 App Store에서 구입하므로 결제와 다운로드는 Apple이 자체 개인정보 처리방침에 따라 처리합니다. 저는 Apple로부터 사용자를 식별할 수 없는 판매 보고서만 받습니다.</p>
+  <p>모든 다운로드와 결제는 앱 내 구입을 포함해 Apple이 자체 개인정보 처리방침에 따라 처리합니다. 저는 Apple로부터 사용자를 식별할 수 없는 판매 보고서만 받습니다.</p>
   <p>앱 개발자와 분석 데이터를 공유하도록 선택한 경우, Apple이 익명의 충돌 보고서와 집계된 사용 통계를 저에게 보낼 수 있습니다. 이 기능은 설정 › 개인정보 보호 및 보안 › 분석 및 향상에서 끌 수 있습니다.</p>
   <h2>선택권, 변경 사항 및 문의</h2>
   <p>저는 사용자나 아이에 대한 개인정보를 전혀 보관하지 않으므로 열람, 정정, 삭제할 정보도 없습니다. 앱을 삭제하면 언제든지 모든 그림을 지울 수 있습니다.</p>
@@ -501,14 +518,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="zh-hans" lang="zh-Hans" dir="ltr">
   <h1>隐私政策</h1>
-  <p class="meta">生效日期：2026 年 11 月 2 日</p>
+  <p class="meta">生效日期：2026 年 12 月 22 日</p>
   <h2>概要</h2>
   <p>Fruit Book 不会收集、存储或共享任何个人信息。孩子画的所有内容都只保留在其设备上。</p>
-  <p>Fruit Book（土耳其语名称：Meyve Kitabı）由独立开发者 Burak Acemoglu 制作。本政策适用于 iPhone、iPad 和 iPhone Duo 上的 App，自 2026 年 11 月 2 日起生效。</p>
+  <p>Fruit Book（土耳其语名称：Meyve Kitabı）由独立开发者 Burak Acemoglu 制作。本政策适用于 iPhone、iPad 和 iPhone Duo 上的 App，自 2026 年 12 月 22 日起生效。</p>
   <h2>保留在你设备上的内容</h2>
   <ul>
     <li><strong>作品：</strong>孩子涂过的每一页都会保存在设备上，同时保存一张用于书页的小预览图。</li>
-    <li><strong>设置：</strong>App 会记住上次使用的工具、颜色和画笔粗细。</li>
+    <li><strong>设置：</strong>App 会记住上次使用的工具、颜色、画笔粗细，以及在 App 中做出的其他选择。</li>
+    <li><strong>购买：</strong>从 1.3 版起，App 会向 App Store 查询你是否购买过这款 App 或整本书，并把结果保存在设备上。</li>
     <li><strong>备份：</strong>如果你使用 iCloud 云备份或备份到电脑，Apple 会像对待其他 App 一样把这些文件包含在备份中。这些备份受 Apple 隐私政策约束。</li>
   </ul>
   <p>这些内容都不会离开设备，我也无法看到。轻点“清除”可清空一页；删除 App 即可移除所有作品和设置。</p>
@@ -517,12 +535,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>你可以随时在“设置”›“隐私与安全性”›“照片”中更改此设置。</p>
   <h2>儿童隐私</h2>
   <p>Fruit Book 专为 5 岁及以下儿童设计，并列于 App Store 的“儿童”类别。它不会收集儿童的任何个人信息，符合美国 COPPA、欧盟 GDPR 等儿童隐私相关法律的要求。</p>
-  <p>App 中没有广告、App 内购买和通往 App 外的链接，也无法与他人联系。</p>
+  <p>App 中没有广告、订阅和通往 App 外的链接，也无法与他人联系。从 1.3 版起，只需一次 App 内购买即可解锁整本书。进入购买页面之前，会先出现供家长验证的“问问大人吧”界面。更早的版本没有 App 内购买。</p>
   <h2>没有第三方</h2>
-  <p>Fruit Book 不包含广告、分析、跟踪或任何第三方代码。它没有账户，也无需登录，并且不连接互联网，因此不会向我或任何其他人发送数据。</p>
+  <p>Fruit Book 不包含广告、分析、跟踪或任何第三方代码。它没有账户，也无需登录。从 1.3 版起，它只连接 Apple 的 App Store：用于显示价格、完成购买，以及确认你是否已经购买。更早的版本完全不连接互联网。除 Apple 外，App 不会向任何人发送数据，包括我。</p>
   <p>它在 App Store 上的隐私标签也显示不收集数据。</p>
   <h2>Apple 可能与我共享的信息</h2>
-  <p>Fruit Book 通过 App Store 购买，因此付款和下载由 Apple 根据其自身的隐私政策处理。我从 Apple 只会收到无法识别你身份的销售报告。</p>
+  <p>所有下载和付款（包括 App 内购买）均由 Apple 根据其自身的隐私政策处理。我从 Apple 只会收到无法识别你身份的销售报告。</p>
   <p>如果你选择与 App 开发者共享分析数据，Apple 可能会向我发送匿名的崩溃报告和汇总的使用统计数据。你可以在“设置”›“隐私与安全性”›“分析与改进”中关闭此功能。</p>
   <h2>你的选择、政策变更与联系方式</h2>
   <p>我不持有关于你或你孩子的任何个人数据，因此没有可供访问、更正或删除的数据。你可以随时通过删除 App 来移除所有作品。</p>
@@ -531,14 +549,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="vi" lang="vi" dir="ltr">
   <h1>Chính sách quyền riêng tư</h1>
-  <p class="meta">Có hiệu lực từ ngày 2 tháng 11 năm 2026</p>
+  <p class="meta">Có hiệu lực từ ngày 22 tháng 12 năm 2026</p>
   <h2>Tóm tắt</h2>
   <p>Fruit Book không thu thập, lưu trữ hay chia sẻ bất kỳ thông tin cá nhân nào. Mọi thứ trẻ tô vẽ đều chỉ ở lại trên thiết bị của trẻ.</p>
-  <p>Fruit Book (tên tiếng Thổ Nhĩ Kỳ là Meyve Kitabı) do Burak Acemoglu, một nhà phát triển độc lập, thực hiện. Chính sách này áp dụng cho ứng dụng trên iPhone, iPad và iPhone Duo và có hiệu lực từ ngày 2 tháng 11 năm 2026.</p>
+  <p>Fruit Book (tên tiếng Thổ Nhĩ Kỳ là Meyve Kitabı) do Burak Acemoglu, một nhà phát triển độc lập, thực hiện. Chính sách này áp dụng cho ứng dụng trên iPhone, iPad và iPhone Duo và có hiệu lực từ ngày 22 tháng 12 năm 2026.</p>
   <h2>Những gì được giữ trên thiết bị của bạn</h2>
   <ul>
     <li><strong>Tranh vẽ:</strong> mỗi trang con bạn tô màu đều được lưu trên thiết bị, cùng một bản xem trước nhỏ cho trang sách.</li>
-    <li><strong>Cài đặt:</strong> ứng dụng ghi nhớ công cụ, màu và cỡ cọ được dùng gần nhất.</li>
+    <li><strong>Cài đặt:</strong> ứng dụng ghi nhớ công cụ, màu, cỡ cọ được dùng gần nhất và các lựa chọn khác trong ứng dụng.</li>
+    <li><strong>Giao dịch mua:</strong> từ phiên bản 1.3, ứng dụng hỏi App Store xem bạn đã mua ứng dụng hay cả cuốn sách chưa, rồi lưu câu trả lời trên thiết bị.</li>
     <li><strong>Bản sao lưu:</strong> nếu bạn dùng Sao lưu iCloud hoặc sao lưu vào máy tính, Apple sẽ đưa các tệp này vào bản sao lưu, như với mọi ứng dụng khác. Các bản sao lưu đó tuân theo chính sách quyền riêng tư của Apple.</li>
   </ul>
   <p>Không có thông tin nào trong số này rời khỏi thiết bị, và tôi không thể xem được. Chạm vào Xóa hết để xóa một trang, hoặc xóa ứng dụng để xóa toàn bộ tranh vẽ và cài đặt.</p>
@@ -547,12 +566,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Bạn có thể thay đổi lựa chọn này bất cứ lúc nào trong Cài đặt › Quyền riêng tư &amp; Bảo mật › Ảnh.</p>
   <h2>Quyền riêng tư của trẻ em</h2>
   <p>Fruit Book dành cho trẻ từ 5 tuổi trở xuống và nằm trong danh mục Trẻ em của App Store. Ứng dụng không thu thập bất kỳ thông tin cá nhân nào từ trẻ em, phù hợp với các luật về quyền riêng tư của trẻ em như COPPA tại Hoa Kỳ và GDPR tại Liên minh châu Âu.</p>
-  <p>Ứng dụng không có quảng cáo, không có mua hàng trong ứng dụng, không có liên kết ra ngoài ứng dụng và không có cách nào để liên lạc với người khác.</p>
+  <p>Ứng dụng không có quảng cáo, không có gói đăng ký, không có liên kết ra ngoài ứng dụng và không có cách nào để liên lạc với người khác. Từ phiên bản 1.3, một lần mua duy nhất trong ứng dụng sẽ mở cả cuốn sách. Trước trang mua hàng là màn hình “Hỏi người lớn nhé” để người lớn xác nhận. Các phiên bản trước đó không có mua hàng trong ứng dụng.</p>
   <h2>Không có bên thứ ba</h2>
-  <p>Fruit Book không chứa quảng cáo, công cụ phân tích, công cụ theo dõi hay mã của bên thứ ba. Ứng dụng không có tài khoản hay đăng nhập và không kết nối Internet, nên không gửi dữ liệu nào cho tôi hay bất kỳ ai khác.</p>
+  <p>Fruit Book không chứa quảng cáo, công cụ phân tích, công cụ theo dõi hay mã của bên thứ ba. Ứng dụng không có tài khoản hay đăng nhập. Từ phiên bản 1.3, ứng dụng chỉ kết nối với App Store của Apple: để hiển thị giá, thực hiện giao dịch mua và kiểm tra xem bạn đã mua hay chưa. Các phiên bản trước đó hoàn toàn không kết nối Internet. Ứng dụng không gửi dữ liệu nào cho tôi hay bất kỳ ai khác ngoài Apple.</p>
   <p>Nhãn quyền riêng tư của ứng dụng trên App Store cũng ghi rõ là không thu thập dữ liệu.</p>
   <h2>Những gì Apple có thể chia sẻ với tôi</h2>
-  <p>Bạn mua Fruit Book trên App Store, nên Apple xử lý việc thanh toán và tải về theo chính sách quyền riêng tư của Apple. Từ Apple, tôi chỉ nhận được các báo cáo doanh số không cho biết bạn là ai.</p>
+  <p>Apple xử lý mọi lượt tải về và thanh toán, kể cả giao dịch mua trong ứng dụng, theo chính sách quyền riêng tư của Apple. Từ Apple, tôi chỉ nhận được các báo cáo doanh số không cho biết bạn là ai.</p>
   <p>Nếu bạn đã chọn chia sẻ dữ liệu phân tích với nhà phát triển ứng dụng, Apple có thể gửi cho tôi các báo cáo sự cố ẩn danh và số liệu thống kê sử dụng tổng hợp. Bạn có thể tắt tùy chọn này trong Cài đặt › Quyền riêng tư &amp; Bảo mật › Phân tích &amp; Cải tiến.</p>
   <h2>Lựa chọn của bạn, thay đổi và liên hệ</h2>
   <p>Tôi không lưu giữ bất kỳ dữ liệu cá nhân nào về bạn hay con bạn, nên không có gì để truy cập, chỉnh sửa hay xóa. Bạn có thể xóa mọi bức tranh bất cứ lúc nào bằng cách xóa ứng dụng.</p>
@@ -561,14 +580,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="ro" lang="ro" dir="ltr">
   <h1>Politica de confidențialitate</h1>
-  <p class="meta">În vigoare din 2 noiembrie 2026</p>
+  <p class="meta">În vigoare din 22 decembrie 2026</p>
   <h2>Pe scurt</h2>
   <p>Fruit Book nu colectează, nu stochează și nu partajează nicio informație personală. Tot ce colorează un copil rămâne pe dispozitivul lui.</p>
-  <p>Aplicația Fruit Book (în turcă „Meyve Kitabı”) este realizată de Burak Acemoglu, dezvoltator independent. Această politică se aplică aplicației pe iPhone, iPad și iPhone Duo și este în vigoare din 2 noiembrie 2026.</p>
+  <p>Aplicația Fruit Book (în turcă „Meyve Kitabı”) este realizată de Burak Acemoglu, dezvoltator independent. Această politică se aplică aplicației pe iPhone, iPad și iPhone Duo și este în vigoare din 22 decembrie 2026.</p>
   <h2>Ce rămâne pe dispozitivul tău</h2>
   <ul>
     <li><strong>Desene:</strong> fiecare pagină colorată de copilul tău este salvată pe dispozitiv, împreună cu o mică previzualizare pentru pagina din carte.</li>
-    <li><strong>Configurări:</strong> aplicația ține minte ultima unealtă, culoare și mărime de pensulă folosite.</li>
+    <li><strong>Configurări:</strong> aplicația ține minte ultima unealtă, culoarea, mărimea pensulei și alte alegeri făcute în aplicație.</li>
+    <li><strong>Achiziție:</strong> începând cu versiunea 1.3, aplicația întreabă App Store dacă ai cumpărat aplicația sau cartea completă și păstrează răspunsul pe dispozitiv.</li>
     <li><strong>Copii de rezervă:</strong> dacă folosești backupul iCloud sau faci copii de rezervă pe un computer, Apple include aceste fișiere, ca pentru orice aplicație. Politica de confidențialitate a Apple se aplică acestor copii de rezervă.</li>
   </ul>
   <p>Nimic din toate acestea nu părăsește dispozitivul, iar eu nu le pot vedea. Atinge Șterge tot pentru a goli o pagină sau șterge aplicația pentru a elimina toate desenele și configurările.</p>
@@ -577,12 +597,12 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>Poți schimba această alegere oricând din Configurări › Confidențialitate și securitate › Poze.</p>
   <h2>Confidențialitatea copiilor</h2>
   <p>Fruit Book este gândită pentru copiii de până la 5 ani și apare în categoria Copii din App Store. Nu colectează nicio informație personală de la copii, în conformitate cu legile privind confidențialitatea copiilor, precum COPPA în Statele Unite și GDPR în Uniunea Europeană.</p>
-  <p>Aplicația nu are reclame, achiziții în aplicație, linkuri în afara aplicației și nicio modalitate de a contacta alte persoane.</p>
+  <p>Aplicația nu are reclame, abonamente, linkuri în afara aplicației și nicio modalitate de a contacta alte persoane. Începând cu versiunea 1.3, o singură achiziție în aplicație deschide toată cartea. Înaintea paginii de cumpărare apare ecranul „Cheamă un adult”, o verificare pentru părinți. Versiunile anterioare nu au achiziții în aplicație.</p>
   <h2>Fără terți</h2>
-  <p>Fruit Book nu conține reclame, instrumente de analiză, urmărire sau cod de la terți. Nu are conturi sau autentificare și nu se conectează la internet, așa că nu trimite date nici mie, nici altcuiva.</p>
+  <p>Fruit Book nu conține reclame, instrumente de analiză, urmărire sau cod de la terți. Nu are conturi sau autentificare. Începând cu versiunea 1.3, se conectează doar la App Store de la Apple: pentru a afișa prețul, a face achiziția și a verifica dacă ai cumpărat deja cartea. Versiunile anterioare nu se conectează deloc la internet. Aplicația nu trimite date nici mie, nici altcuiva în afară de Apple.</p>
   <p>Și eticheta de confidențialitate din App Store arată că nu se colectează date.</p>
   <h2>Ce poate partaja Apple cu mine</h2>
-  <p>Cumperi Fruit Book din App Store, așa că plata și descărcarea sunt gestionate de Apple, conform propriei politici de confidențialitate. De la Apple primesc doar rapoarte de vânzări care nu te identifică.</p>
+  <p>Toate descărcările și plățile, inclusiv achiziția în aplicație, sunt gestionate de Apple, conform propriei politici de confidențialitate. De la Apple primesc doar rapoarte de vânzări care nu te identifică.</p>
   <p>Dacă ai ales să partajezi analizele cu dezvoltatorii de aplicații, Apple îmi poate trimite rapoarte anonime despre blocări și statistici de utilizare cumulate. Poți dezactiva această opțiune din Configurări › Confidențialitate și securitate › Analiză și îmbunătățiri.</p>
   <h2>Alegerile tale, modificări și contact</h2>
   <p>Nu păstrez nicio dată personală despre tine sau copilul tău, așa că nu există nimic de accesat, corectat sau șters. Poți elimina oricând toate desenele ștergând aplicația.</p>
@@ -591,14 +611,15 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
 </section>
 <section id="zh-hant" lang="zh-Hant" dir="ltr">
   <h1>隱私權政策</h1>
-  <p class="meta">生效日期：2026 年 11 月 2 日</p>
+  <p class="meta">生效日期：2026 年 12 月 22 日</p>
   <h2>摘要</h2>
   <p>Fruit Book 不會收集、儲存或分享任何個人資訊。孩子畫的所有內容都只會留在他們的裝置上。</p>
-  <p>Fruit Book（土耳其語名稱：Meyve Kitabı）由獨立開發者 Burak Acemoglu 製作。本政策適用於 iPhone、iPad 和 iPhone Duo 上的 App，自 2026 年 11 月 2 日起生效。</p>
+  <p>Fruit Book（土耳其語名稱：Meyve Kitabı）由獨立開發者 Burak Acemoglu 製作。本政策適用於 iPhone、iPad 和 iPhone Duo 上的 App，自 2026 年 12 月 22 日起生效。</p>
   <h2>留在你裝置上的內容</h2>
   <ul>
     <li><strong>作品：</strong>孩子著色過的每一頁都會儲存在裝置上，並附上一張用於書頁的小預覽圖。</li>
-    <li><strong>設定：</strong>App 會記住上次使用的工具、顏色和畫筆粗細。</li>
+    <li><strong>設定：</strong>App 會記住上次使用的工具、顏色、畫筆粗細，以及在 App 中所做的其他選擇。</li>
+    <li><strong>購買：</strong>從 1.3 版起，App 會向 App Store 查詢你是否買過這個 App 或整本書，並將結果儲存在裝置上。</li>
     <li><strong>備份：</strong>如果你使用 iCloud 備份或備份到電腦，Apple 會像對待其他 App 一樣，把這些檔案納入備份。這些備份受 Apple 的隱私權政策規範。</li>
   </ul>
   <p>這些內容都不會離開裝置，我也無法看到。點一下「清除」可以清空一頁；刪除 App 即可移除所有作品和設定。</p>
@@ -607,17 +628,141 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
   <p>你可以隨時在「設定」›「隱私權與安全性」›「照片」中更改這項設定。</p>
   <h2>兒童隱私權</h2>
   <p>Fruit Book 專為 5 歲及以下的兒童設計，並列於 App Store 的「兒童」類別。它不會向兒童收集任何個人資訊，符合美國 COPPA、歐盟 GDPR 等兒童隱私權相關法律的要求。</p>
-  <p>App 中沒有廣告、沒有 App 內購買項目、沒有連到 App 外部的連結，也無法與他人聯絡。</p>
+  <p>App 中沒有廣告、沒有訂閱、沒有連到 App 外部的連結，也無法與他人聯絡。從 1.3 版起，只要一次 App 內購買即可解鎖整本書。進入購買頁面之前，會先出現供家長驗證的「問問大人吧」畫面。更早的版本沒有 App 內購買項目。</p>
   <h2>沒有第三方</h2>
-  <p>Fruit Book 不包含廣告、分析、追蹤或任何第三方程式碼。它沒有帳號，也不需要登入，而且不會連上網際網路，因此不會傳送任何資料給我或其他任何人。</p>
+  <p>Fruit Book 不包含廣告、分析、追蹤或任何第三方程式碼。它沒有帳號，也不需要登入。從 1.3 版起，它只會連到 Apple 的 App Store：用來顯示價格、完成購買，以及確認你是否已經購買。更早的版本完全不會連上網際網路。除了 Apple 之外，App 不會傳送任何資料給任何人，包括我。</p>
   <p>它在 App Store 上的隱私權標籤也顯示不收集資料。</p>
   <h2>Apple 可能與我分享的資訊</h2>
-  <p>Fruit Book 是在 App Store 購買的，因此付款和下載由 Apple 依照其隱私權政策處理。我從 Apple 只會收到無法辨識你身分的銷售報告。</p>
+  <p>所有下載和付款（包括 App 內購買）都由 Apple 依照其隱私權政策處理。我從 Apple 只會收到無法辨識你身分的銷售報告。</p>
   <p>如果你選擇與 App 開發者分享分析資料，Apple 可能會傳送匿名的當機報告和彙整的使用統計資料給我。你可以在「設定」›「隱私權與安全性」›「分析與改進功能」中關閉這項功能。</p>
   <h2>你的選擇、政策變更與聯絡方式</h2>
   <p>我不持有任何關於你或你孩子的個人資料，因此沒有可供存取、更正或刪除的資料。你可以隨時刪除 App 來移除所有作品。</p>
   <p>如果 App 處理資料的方式有所改變，我會在推出該版本之前更新本政策和 App Store 隱私權標籤。</p>
   <p>關於本政策的問題：<a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="da" lang="da" dir="ltr">
+  <h1>Privatlivspolitik</h1>
+  <p class="meta">Gælder fra 22. december 2026</p>
+  <h2>Kort fortalt</h2>
+  <p>Fruit Book indsamler, opbevarer og deler ingen personlige oplysninger. Alt, hvad et barn maler, bliver på enheden.</p>
+  <p>Fruit Book (Meyve Kitabı på tyrkisk) er lavet af Burak Acemoglu, en uafhængig udvikler. Denne politik dækker appen på iPhone, iPad og iPhone Duo og gælder fra 22. december 2026.</p>
+  <h2>Hvad der bliver på din enhed</h2>
+  <ul>
+    <li><strong>Tegninger:</strong> Hver side, dit barn farvelægger, gemmes på enheden sammen med et lille eksempelbillede til bogsiden.</li>
+    <li><strong>Indstillinger:</strong> Appen husker det senest brugte værktøj, farven, penselstørrelsen og andre valg, der er truffet i appen.</li>
+    <li><strong>Køb:</strong> Fra version 1.3 spørger appen App Store, om du har købt appen eller hele bogen, og gemmer svaret på enheden.</li>
+    <li><strong>Sikkerhedskopier:</strong> Hvis du bruger iCloud-sikkerhedskopiering eller sikkerhedskopierer til en computer, tager Apple disse filer med, ligesom for alle andre apps. Apples privatlivspolitik dækker de sikkerhedskopier.</li>
+  </ul>
+  <p>Intet af dette forlader enheden, og jeg kan ikke se det. Tryk på Ryd for at rydde en side, eller slet appen for at fjerne alle tegninger og indstillinger.</p>
+  <h2>Fotos</h2>
+  <p>Fruit Book beder kun om adgang til Fotos, når du trykker på Gem i Fotos. Appen beder kun om lov til at tilføje fotos, så den kan gemme billedet, men ikke se, læse eller ændre dit fotobibliotek.</p>
+  <p>Du kan når som helst ændre det i Indstillinger › Anonymitet &amp; sikkerhed › Fotos.</p>
+  <h2>Børns privatliv</h2>
+  <p>Fruit Book er lavet til børn på 5 år og derunder og ligger i App Stores kategori for børn. Appen indsamler ingen personlige oplysninger fra børn, i overensstemmelse med love om børns privatliv som COPPA i USA og GDPR i EU.</p>
+  <p>Appen har ingen reklamer, ingen abonnementer, ingen links ud af appen og ingen måde at kontakte andre på. Fra version 1.3 åbner ét enkelt køb i appen hele bogen. Før købssiden vises skærmen ”Spørg en voksen”, et forældretjek. Tidligere versioner har ingen køb i appen.</p>
+  <h2>Ingen tredjeparter</h2>
+  <p>Fruit Book indeholder ingen reklamer, analyse, sporing eller kode fra tredjeparter. Den har ingen konti og intet login. Fra version 1.3 opretter den kun forbindelse til Apples App Store: for at vise prisen, gennemføre købet og kontrollere, om du allerede har købt bogen. Tidligere versioner opretter slet ikke forbindelse til internettet. Appen sender ingen data til mig eller til andre end Apple.</p>
+  <p>Appens privatlivsoplysninger i App Store angiver også, at der ikke indsamles data.</p>
+  <h2>Hvad Apple kan dele med mig</h2>
+  <p>Apple håndterer alle downloads og betalinger, også køb i appen, efter sin egen privatlivspolitik. Fra Apple modtager jeg kun salgsrapporter, der ikke identificerer dig.</p>
+  <p>Hvis du har valgt at dele analysedata med appudviklere, kan Apple sende mig anonyme nedbrudsrapporter og samlet brugsstatistik. Du kan slå det fra i Indstillinger › Anonymitet &amp; sikkerhed › Analyse og forbedringer.</p>
+  <h2>Dine valg, ændringer og kontakt</h2>
+  <p>Jeg har ingen personlige oplysninger om dig eller dit barn, så der er intet for mig at udlevere, rette eller slette. Du kan når som helst fjerne alle tegninger ved at slette appen.</p>
+  <p>Hvis appen en dag ændrer den måde, den håndterer data på, opdaterer jeg denne politik og privatlivsoplysningerne i App Store, før den version udkommer.</p>
+  <p>Spørgsmål om denne politik: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="pl" lang="pl" dir="ltr">
+  <h1>Polityka prywatności</h1>
+  <p class="meta">Obowiązuje od 22 grudnia 2026</p>
+  <h2>W skrócie</h2>
+  <p>Fruit Book nie zbiera, nie przechowuje ani nie udostępnia żadnych danych osobowych. Wszystko, co namaluje dziecko, zostaje na jego urządzeniu.</p>
+  <p>Aplikację Fruit Book (po turecku Meyve Kitabı) tworzy Burak Acemoglu, niezależny deweloper. Ta polityka dotyczy aplikacji na iPhonie, iPadzie i iPhonie Duo i obowiązuje od 22 grudnia 2026.</p>
+  <h2>Co zostaje na Twoim urządzeniu</h2>
+  <ul>
+    <li><strong>Rysunki:</strong> każda strona, którą koloruje dziecko, jest zapisywana na urządzeniu razem z małym podglądem na stronę książki.</li>
+    <li><strong>Ustawienia:</strong> aplikacja pamięta ostatnio używane narzędzie, kolor, grubość pędzla i inne wybory dokonane w aplikacji.</li>
+    <li><strong>Zakup:</strong> od wersji 1.3 aplikacja sprawdza w App Store, czy kupiono aplikację lub całą książkę, i zachowuje odpowiedź na urządzeniu.</li>
+    <li><strong>Kopie zapasowe:</strong> jeśli tworzysz kopie zapasowe w iCloud lub na komputerze, Apple umieszcza w nich także te pliki, tak jak w przypadku każdej aplikacji. Takich kopii dotyczy polityka prywatności Apple.</li>
+  </ul>
+  <p>Nic z tego nie opuszcza urządzenia i nie mam do tego wglądu. Dotknij Wyczyść, aby wyczyścić jedną stronę, albo usuń aplikację, aby usunąć wszystkie rysunki i ustawienia.</p>
+  <h2>Zdjęcia</h2>
+  <p>Fruit Book prosi o dostęp do Zdjęć tylko wtedy, gdy dotkniesz Zapisz w Zdjęciach. Prosi wyłącznie o możliwość dodawania zdjęć, więc może zapisać rysunek, ale nie może przeglądać, odczytywać ani zmieniać Twojej biblioteki zdjęć.</p>
+  <p>Możesz to zmienić w każdej chwili: Ustawienia › Prywatność i ochrona › Zdjęcia.</p>
+  <h2>Prywatność dzieci</h2>
+  <p>Aplikacja Fruit Book jest przeznaczona dla dzieci do 5 lat i znajduje się w kategorii dla dzieci w App Store. Nie zbiera od dzieci żadnych danych osobowych, zgodnie z przepisami o ochronie prywatności dzieci, takimi jak COPPA w Stanach Zjednoczonych i RODO w Unii Europejskiej.</p>
+  <p>Aplikacja nie ma reklam, subskrypcji, odnośników prowadzących poza aplikację ani możliwości kontaktowania się z innymi osobami. Od wersji 1.3 jeden zakup w aplikacji otwiera całą książkę. Przed stroną zakupu pojawia się ekran „Poproś dorosłego” z pytaniem dla dorosłych. Wcześniejsze wersje nie mają zakupów w aplikacji.</p>
+  <h2>Bez udziału innych firm</h2>
+  <p>Fruit Book nie zawiera reklam, narzędzi analitycznych, śledzenia ani kodu innych firm. Nie ma kont ani logowania. Od wersji 1.3 aplikacja łączy się wyłącznie z App Store firmy Apple: aby pokazać cenę, zrealizować zakup i sprawdzić, czy książka została już kupiona. Wcześniejsze wersje w ogóle nie łączą się z internetem. Aplikacja nie wysyła żadnych danych do mnie ani do nikogo innego poza Apple.</p>
+  <p>Informacje o prywatności aplikacji w App Store również wskazują, że żadne dane nie są zbierane.</p>
+  <h2>Co może mi udostępniać Apple</h2>
+  <p>Wszystkie pobrania i płatności, także zakup w aplikacji, obsługuje Apple zgodnie z własną polityką prywatności. Od Apple otrzymuję tylko raporty sprzedaży, które nie pozwalają Cię zidentyfikować.</p>
+  <p>Jeśli udostępniasz dane analityczne deweloperom aplikacji, Apple może przesyłać mi anonimowe raporty o awariach i zbiorcze statystyki użycia. Możesz to wyłączyć: Ustawienia › Prywatność i ochrona › Analizy i udoskonalenia.</p>
+  <h2>Twoje możliwości, zmiany i kontakt</h2>
+  <p>Nie mam żadnych danych osobowych dotyczących Ciebie ani Twojego dziecka, więc nie mam czego udostępniać, poprawiać ani usuwać. Wszystkie rysunki możesz w każdej chwili usunąć, usuwając aplikację.</p>
+  <p>Jeśli sposób obchodzenia się aplikacji z danymi kiedykolwiek się zmieni, zaktualizuję tę politykę i informacje o prywatności w App Store, zanim ta wersja się ukaże.</p>
+  <p>Pytania dotyczące tej polityki: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="ru" lang="ru" dir="ltr">
+  <h1>Политика конфиденциальности</h1>
+  <p class="meta">Действует с 22 декабря 2026 года</p>
+  <h2>Коротко</h2>
+  <p>Fruit Book не собирает, не хранит и не передаёт личную информацию. Всё, что рисует ребёнок, остаётся на его устройстве.</p>
+  <p>Приложение Fruit Book (по-турецки Meyve Kitabı) создаёт независимый разработчик Burak Acemoglu. Эта политика относится к приложению на iPhone, iPad и iPhone Duo и действует с 22 декабря 2026 года.</p>
+  <h2>Что остаётся на вашем устройстве</h2>
+  <ul>
+    <li><strong>Рисунки:</strong> каждая страница, которую раскрашивает ребёнок, сохраняется на устройстве вместе с маленьким изображением для страницы книги.</li>
+    <li><strong>Настройки:</strong> приложение запоминает последний инструмент, цвет, размер кисти и другие выбранные в нём параметры.</li>
+    <li><strong>Покупка:</strong> начиная с версии 1.3 приложение узнаёт у App Store, покупали ли вы приложение или всю книгу, и хранит ответ на устройстве.</li>
+    <li><strong>Резервные копии:</strong> если вы создаёте резервные копии в iCloud или на компьютере, Apple включает в них и эти файлы, как и для любого приложения. К таким копиям относится политика конфиденциальности Apple.</li>
+  </ul>
+  <p>Ничто из этого не покидает устройство, и я этого не вижу. Коснитесь «Очистить», чтобы очистить одну страницу, или удалите приложение, чтобы удалить все рисунки и настройки.</p>
+  <h2>Фото</h2>
+  <p>Fruit Book запрашивает доступ к «Фото», только когда вы касаетесь «Сохранить в „Фото“». Приложение просит разрешить лишь добавление фото, поэтому оно может сохранить рисунок, но не может видеть, читать или изменять вашу медиатеку.</p>
+  <p>Это можно изменить в любой момент: «Настройки» › «Конфиденциальность и безопасность» › «Фото».</p>
+  <h2>Конфиденциальность детей</h2>
+  <p>Fruit Book предназначено для детей 5 лет и младше и находится в детской категории App Store. Приложение не собирает личную информацию о детях, как того требуют законы о защите данных детей, например COPPA в США и GDPR в Европейском союзе.</p>
+  <p>В приложении нет рекламы, подписок, ссылок за его пределы и возможности связаться с другими людьми. Начиная с версии 1.3 одна встроенная покупка открывает всю книгу. Перед страницей покупки появляется экран «Позови взрослого» — проверка для взрослых. В более ранних версиях встроенных покупок нет.</p>
+  <h2>Никаких третьих сторон</h2>
+  <p>В Fruit Book нет рекламы, аналитики, отслеживания и стороннего кода. Нет учётных записей и входа. Начиная с версии 1.3 приложение подключается только к App Store компании Apple: чтобы показать цену, оформить покупку и проверить, не куплена ли книга раньше. Более ранние версии вообще не подключаются к интернету. Приложение не отправляет данные ни мне, ни кому-либо ещё, кроме Apple.</p>
+  <p>В сведениях о конфиденциальности в App Store тоже указано, что приложение не собирает данные.</p>
+  <h2>Чем Apple может делиться со мной</h2>
+  <p>Все загрузки и платежи, включая встроенную покупку, обрабатывает Apple в соответствии с собственной политикой конфиденциальности. От Apple я получаю только отчёты о продажах, по которым нельзя установить вашу личность.</p>
+  <p>Если вы разрешили делиться аналитикой с разработчиками приложений, Apple может отправлять мне анонимные отчёты о сбоях и обобщённую статистику использования. Это можно отключить: «Настройки» › «Конфиденциальность и безопасность» › «Аналитика и улучшения».</p>
+  <h2>Ваш выбор, изменения и связь со мной</h2>
+  <p>У меня нет личных данных о вас или вашем ребёнке, поэтому мне нечего предоставлять, исправлять или удалять. Все рисунки можно в любой момент удалить вместе с приложением.</p>
+  <p>Если приложение когда-нибудь станет обращаться с данными иначе, я обновлю эту политику и сведения о конфиденциальности в App Store до выхода такой версии.</p>
+  <p>Вопросы об этой политике: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
+</section>
+<section id="sv" lang="sv" dir="ltr">
+  <h1>Integritetspolicy</h1>
+  <p class="meta">Gäller från 22 december 2026</p>
+  <h2>I korthet</h2>
+  <p>Fruit Book samlar inte in, lagrar inte och delar inte några personuppgifter. Allt som ett barn målar stannar på enheten.</p>
+  <p>Fruit Book (Meyve Kitabı på turkiska) görs av Burak Acemoglu, en oberoende utvecklare. Den här policyn omfattar appen på iPhone, iPad och iPhone Duo och gäller från 22 december 2026.</p>
+  <h2>Vad som stannar på din enhet</h2>
+  <ul>
+    <li><strong>Målningar:</strong> varje sida som ditt barn färglägger sparas på enheten, tillsammans med en liten förhandsbild till boksidan.</li>
+    <li><strong>Inställningar:</strong> appen kommer ihåg det senast använda verktyget, färgen, penselstorleken och andra val som görs i appen.</li>
+    <li><strong>Köp:</strong> från version 1.3 frågar appen App Store om du har köpt appen eller hela boken, och sparar svaret på enheten.</li>
+    <li><strong>Säkerhetskopior:</strong> om du använder iCloud-säkerhetskopiering eller säkerhetskopierar till en dator tar Apple med de här filerna, precis som för alla andra appar. Apples integritetspolicy gäller för de säkerhetskopiorna.</li>
+  </ul>
+  <p>Inget av detta lämnar enheten, och jag kan inte se det. Tryck på Rensa för att rensa en sida, eller radera appen för att ta bort alla målningar och inställningar.</p>
+  <h2>Bilder</h2>
+  <p>Fruit Book ber om åtkomst till Bilder först när du trycker på Spara i Bilder. Appen ber bara om att få lägga till bilder, så den kan spara bilden men inte se, läsa eller ändra ditt bildbibliotek.</p>
+  <p>Du kan när som helst ändra det i Inställningar › Integritet och säkerhet › Bilder.</p>
+  <h2>Barns integritet</h2>
+  <p>Fruit Book är gjord för barn som är 5 år eller yngre och finns i App Stores kategori för barn. Appen samlar inte in några personuppgifter från barn, i linje med lagar om barns integritet som COPPA i USA och GDPR i EU.</p>
+  <p>Appen har ingen reklam, inga prenumerationer, inga länkar ut ur appen och inget sätt att kontakta andra människor. Från version 1.3 öppnar ett enda köp inuti appen hela boken. Före köpsidan visas skärmen ”Fråga en vuxen”, en föräldrakontroll. Tidigare versioner har inga köp inuti appen.</p>
+  <h2>Inga tredje parter</h2>
+  <p>Fruit Book innehåller ingen reklam, analys, spårning eller kod från tredje part. Den har inga konton och ingen inloggning. Från version 1.3 ansluter den bara till Apples App Store: för att visa priset, genomföra köpet och kontrollera om du redan har köpt boken. Tidigare versioner ansluter inte till internet alls. Appen skickar inga data till mig eller till någon annan än Apple.</p>
+  <p>Även appens integritetsinformation i App Store anger att inga data samlas in.</p>
+  <h2>Vad Apple kan dela med mig</h2>
+  <p>Apple hanterar alla hämtningar och betalningar, även köpet inuti appen, enligt sin egen integritetspolicy. Från Apple får jag bara försäljningsrapporter som inte identifierar dig.</p>
+  <p>Om du har valt att dela analysdata med apputvecklare kan Apple skicka anonyma kraschrapporter och sammanställd användningsstatistik till mig. Du kan stänga av det i Inställningar › Integritet och säkerhet › Analys och förbättringar.</p>
+  <h2>Dina val, ändringar och kontakt</h2>
+  <p>Jag har inga personuppgifter om dig eller ditt barn, så det finns inget för mig att lämna ut, rätta eller radera. Du kan när som helst ta bort alla målningar genom att radera appen.</p>
+  <p>Om appen någon gång ändrar hur den hanterar data uppdaterar jag den här policyn och integritetsinformationen i App Store innan den versionen släpps.</p>
+  <p>Frågor om den här policyn: <a href="mailto:support@fruitbook.app" dir="ltr">support@fruitbook.app</a></p>
 </section>
 </main>
 <footer>
@@ -660,7 +805,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size
     }
     return "en";
   }
-  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he", "it", "nb", "ko", "zh-hans", "vi", "ro", "zh-hant"]);
+  var id = pick(["en", "tr", "de", "fr", "es", "es-419", "pt-br", "ja", "nl", "ar", "he", "it", "nb", "ko", "zh-hans", "vi", "ro", "zh-hant", "da", "pl", "ru", "sv"]);
   var el = id !== "en" && document.getElementById(id);
   if (!el) return;
   history.replaceState(null, "", "#" + id);
