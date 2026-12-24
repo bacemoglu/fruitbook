@@ -100,10 +100,10 @@ a { color: var(--link); text-underline-offset: 3px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; align-items: center; padding-top: 12px; padding-bottom: 64px; }
 h1 { margin: 0; font-size: clamp(40px, 2.9vw + 26px, 64px); line-height: 1.04; font-weight: 900; letter-spacing: -.012em; text-wrap: balance; text-shadow: 0 2px 0 rgba(30,45,0,.22); }
 .lead { margin: 20px 0 0; max-width: 29rem; font-size: 21px; line-height: 1.45; font-weight: 700; }
-.store { display: inline-flex; flex-direction: column; justify-content: center; min-height: 58px; margin-top: 32px; padding: 8px 22px 10px; border-radius: 14px; background: #000; color: #fff; line-height: 1.1; text-decoration: none; }
-.store span:first-child { font-size: 13px; font-weight: 700; opacity: .82; }
-.store span:last-child { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
-a.store:hover { background: #222; }
+/* Apple's own App Store badge, never altered. The Hebrew file has a 1-point margin around the badge. */
+.store { display: inline-block; margin-top: 32px; vertical-align: top; }
+.store img { display: block; width: auto; height: 60px; }
+:lang(he) .store img { height: 63px; margin: -1.5px; }
 
 /* The coloring page visitors can color in */
 .demo { width: 100%; justify-self: end; }
@@ -215,7 +215,7 @@ html.duo .feature .shot-duo { display: block; width: 427px; }
     <div class="pitch">
       <h1>給小小手的著色本</h1>
       <p class="lead">在 iPhone、iPad 和 iPhone Duo 上，用手指或 Apple Pencil 為 34 種水果著色。前 2 種免費，一次購買解鎖其餘全部。沒有要略過的廣告，也沒有訂閱。</p>
-      <a class="store" href="https://apps.apple.com/app/id6829717046"><span>前往</span> <span>App Store 下載</span></a>
+      <a class="store" href="https://apps.apple.com/app/id6829717046"><img src="zh-hant-app-store.svg" alt="App Store 下載" width="163" height="60"></a>
     </div>
     <div class="demo" data-names="{&quot;apple&quot;: &quot;蘋果&quot;, &quot;strawberry&quot;: &quot;草莓&quot;, &quot;banana&quot;: &quot;香蕉&quot;, &quot;cherry&quot;: &quot;櫻桃&quot;, &quot;pear&quot;: &quot;西洋梨&quot;, &quot;grapes&quot;: &quot;葡萄&quot;, &quot;watermelon&quot;: &quot;西瓜&quot;}">
       <div class="sheet">

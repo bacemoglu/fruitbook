@@ -100,10 +100,10 @@ a { color: var(--link); text-underline-offset: 3px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; align-items: center; padding-top: 12px; padding-bottom: 64px; }
 h1 { margin: 0; font-size: clamp(40px, 2.9vw + 26px, 64px); line-height: 1.04; font-weight: 900; letter-spacing: -.012em; text-wrap: balance; text-shadow: 0 2px 0 rgba(30,45,0,.22); }
 .lead { margin: 20px 0 0; max-width: 29rem; font-size: 21px; line-height: 1.45; font-weight: 700; }
-.store { display: inline-flex; flex-direction: column; justify-content: center; min-height: 58px; margin-top: 32px; padding: 8px 22px 10px; border-radius: 14px; background: #000; color: #fff; line-height: 1.1; text-decoration: none; }
-.store span:first-child { font-size: 13px; font-weight: 700; opacity: .82; }
-.store span:last-child { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
-a.store:hover { background: #222; }
+/* Apple's own App Store badge, never altered. The Hebrew file has a 1-point margin around the badge. */
+.store { display: inline-block; margin-top: 32px; vertical-align: top; }
+.store img { display: block; width: auto; height: 60px; }
+:lang(he) .store img { height: 63px; margin: -1.5px; }
 
 /* The coloring page visitors can color in */
 .demo { width: 100%; justify-self: end; }
@@ -215,7 +215,7 @@ html.duo .feature .shot-duo { display: block; width: 427px; }
     <div class="pitch">
       <h1>En malebok for små hender</h1>
       <p class="lead">34 frukter å fargelegge på iPhone, iPad og iPhone Duo, med fingeren eller Apple Pencil. De 2 første er gratis, og ett kjøp åpner resten. Ingen reklame å hoppe over og ikke noe abonnement.</p>
-      <a class="store" href="https://apps.apple.com/app/id6829717046"><span>Last ned fra</span> <span>App Store</span></a>
+      <a class="store" href="https://apps.apple.com/app/id6829717046"><img src="nb-app-store.svg" alt="Last ned fra App Store" width="179" height="60"></a>
     </div>
     <div class="demo" data-names="{&quot;apple&quot;: &quot;Eple&quot;, &quot;strawberry&quot;: &quot;Jordbær&quot;, &quot;banana&quot;: &quot;Banan&quot;, &quot;cherry&quot;: &quot;Kirsebær&quot;, &quot;pear&quot;: &quot;Pære&quot;, &quot;grapes&quot;: &quot;Druer&quot;, &quot;watermelon&quot;: &quot;Vannmelon&quot;}">
       <div class="sheet">
