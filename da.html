@@ -66,9 +66,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = "js";</script>
 <script>/* Device pictures. iPad: its Safari presents itself as a Mac; the touch screen and a screen of at least 744 points tell it apart.
-   Unfolded iPhone Duo: a screen of 600-743 points, which no other iPhone or iPad has, and a window at least 600 wide;
+   Unfolded iPhone Duo: the only iPhone screen less than 1.6 times as long as it is wide (Safari goes on reporting the outer one,
+   466 x 678, when the phone is open), and a window at least 600 wide and 440 high, which the closed phone never has;
    checked again on every resize, so folding or unfolding swaps the pictures. ?device=ipad or ?device=duo shows them anywhere. */
-(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>=600&&s()<744&&innerWidth>=600))}d();addEventListener('resize',d);})();</script>
+(function(){var n=navigator,a=n.userAgent,q=location.search,h=document.documentElement,m=n.maxTouchPoints>1&&/Macintosh|iPad/.test(a)&&!/iPhone/.test(a);function s(){return Math.min(screen.width,screen.height)}if(/[?&]device=ipad\b/.test(q)||(m&&s()>=744))h.classList.add('ipad');function d(){h.classList.toggle('duo',/[?&]device=duo\b/.test(q)||((m||/iPhone/.test(a))&&s()>360&&s()<744&&Math.max(screen.width,screen.height)<s()*1.6&&innerWidth>=600&&innerHeight>=440))}d();addEventListener('resize',d);})();</script>
 <script src="demo.js" defer></script>
 <style>
 @font-face { font-family: "FB Rounded"; src: url("nunito.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
@@ -283,5 +284,29 @@ html.duo .feature .shot-duo { display: block; width: 427px; }
 })();
 </script>
 
+<script>
+/* Visit counter. Keep this block when the page is made again.
+   It counts the visit for my own statistics: page language, kind of device, the site the visitor came from, and a tap on the
+   App Store button. No cookie, and nothing is stored on the device: r is a random code that lives only
+   as long as this page and ties the tap to the visit. A reload, the back button and a change of language are not new visits. */
+(function () {
+  var n = navigator, a = n.userAgent, sent = 0, tapped = 0, from = "", how = "";
+  if (!n.sendBeacon || n.webdriver || !window.crypto) return;
+  try { from = new URL(document.referrer).host; } catch (e) {}
+  try { how = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+  var r = Array.from(crypto.getRandomValues(new Uint8Array(10)), function (x) { return (x + 256).toString(16).slice(1); }).join("");
+  var touchMac = n.maxTouchPoints > 1 && /Macintosh|iPad/.test(a) && !/iPhone/.test(a), w = Math.min(screen.width, screen.height);
+  /* iPhone Duo: the only iPhone whose screen is less than 1.6 times as long as it is wide. Safari reports 466 x 678 closed and open. */
+  var duo = w > 360 && w < 744 && Math.max(screen.width, screen.height) < w * 1.6;
+  var device = /iPhone|iPod/.test(a) || touchMac && w < 744 ? (duo ? 4 : 0) : touchMac ? 3 : /Android/.test(a) ? 1 : 2;
+  var again = from === location.host || how === "reload" || how === "back_forward";
+  function send(what) { n.sendBeacon("https://fruitbook.dualmessengerplus.workers.dev/z", [what, r, "da", device, again ? "" : from].join("|")); }
+  function visit() { if (!sent && !again && document.visibilityState === "visible") { sent = 1; send("z"); } }
+  visit(); document.addEventListener("visibilitychange", visit);
+  document.addEventListener("click", function (e) {
+    if (!tapped && e.target.closest && e.target.closest('a[href*="/id6829717046"]')) { tapped = 1; send(sent ? "a" : "b"); }
+  }, true);
+})();
+</script>
 </body>
 </html>
